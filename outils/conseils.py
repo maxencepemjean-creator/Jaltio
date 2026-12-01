@@ -557,6 +557,99 @@ Depuis 2024 – Bénévole – Club de handball (exemple fictif)<br>
 <li><b>Relancer trop souvent</b> : une relance, deux au maximum, puis passez à d'autres entreprises.</li>
 </ul>
 """},
+{
+"slug": "cv-une-page",
+"titre": "CV d'une page : que garder, que couper (méthode et exemple)",
+"court": "CV d'une page",
+"description": "CV d'une page : comment trier vos expériences, raccourcir chaque rubrique et gagner de la place sans rendre le CV illisible. Méthode pas à pas et exemple.",
+"date": "2026-12-01",
+"intro": "Un CV d'une page oblige à choisir, et c'est justement ce qui le rend efficace. Le recruteur voit tout d'un coup d'œil et trouve vite ce qui l'intéresse pour le poste. La difficulté n'est pas de faire tenir le texte en réduisant la police, mais de décider ce qui mérite sa place. Voici une méthode pour trier, couper et réécrire sans perdre l'essentiel.",
+"corps": """
+<h2>Faut-il vraiment tenir sur une page ?</h2>
+<p>Une page convient dans la plupart des cas, en particulier :</p>
+<ul>
+<li><b>pour un premier emploi, un stage ou une alternance</b> ;</li>
+<li><b>avec quelques années d'expérience</b> dans un ou deux métiers ;</li>
+<li><b>pour une reconversion</b>, où l'essentiel est de montrer le nouveau métier visé ;</li>
+<li><b>pour un emploi saisonnier, en intérim ou en commerce</b>, où le recruteur va droit au but.</li>
+</ul>
+<p>Deux pages peuvent se justifier avec un long parcours riche en postes pertinents, ou quand l'annonce demande un détail précis (projets, publications, chantiers, certifications). Même dans ce cas, la première page doit suffire à comprendre votre profil. Une deuxième page à moitié vide donne surtout l'impression d'un CV qu'on n'a pas fini de trier.</p>
+
+<h2>Partir de l'offre, pas de votre parcours</h2>
+<p>Pour savoir quoi garder, il faut savoir à quoi sert ce CV. Avant de couper quoi que ce soit :</p>
+<ol>
+<li>Relisez l'annonce et soulignez les missions, les compétences et les outils demandés.</li>
+<li>Classez-les : ce qui est indispensable pour le poste, puis ce qui est un plus.</li>
+<li>Pour chaque ligne de votre CV, posez-vous une seule question : <b>est-ce que cela prouve une de ces attentes ?</b></li>
+</ol>
+<p>Une ligne qui ne répond à rien dans l'annonce est la première candidate à la suppression, même si vous en êtes fier. Elle pourra revenir sur un autre CV, pour une autre offre. La méthode complète est dans <a href="/conseils/adapter-cv-offre/">Adapter son CV à une offre d'emploi</a>.</p>
+
+<h2>Ce qu'il faut garder</h2>
+<ul>
+<li><b>Le titre du poste visé</b>, repris tel qu'il est écrit dans l'annonce quand il correspond à votre profil.</li>
+<li><b>Une accroche de deux ou trois lignes</b> qui résume votre profil pour ce poste.</li>
+<li><b>Vos coordonnées utiles</b> : prénom et nom, téléphone, adresse mail, ville. Un lien vers un profil en ligne ou un portfolio si c'est utile pour le métier.</li>
+<li><b>Les expériences en lien avec le poste</b>, avec deux à quatre lignes chacune pour les plus importantes.</li>
+<li><b>Le diplôme le plus élevé ou le plus utile</b>, et la formation en cours s'il y en a une.</li>
+<li><b>Les compétences et outils demandés dans l'annonce</b> que vous maîtrisez vraiment.</li>
+<li><b>Les langues</b> si elles comptent pour le poste, avec un niveau clair.</li>
+</ul>
+
+<h2>Ce que vous pouvez couper sans regret</h2>
+<ul>
+<li><b>Les informations personnelles inutiles</b> : adresse complète (la ville suffit), situation familiale, nationalité, numéro de sécurité sociale.</li>
+<li><b>Le titre « Curriculum vitae »</b> en haut de la page : tout le monde sait ce que c'est.</li>
+<li><b>Les anciennes expériences sans rapport</b> : regroupez-les en une ligne (« Divers emplois en restauration et en vente, 2012 – 2016 ») plutôt que de les détailler.</li>
+<li><b>Le collège et le lycée</b> quand vous avez un diplôme plus élevé ; le baccalauréat seul suffit souvent à résumer cette période.</li>
+<li><b>Les missions évidentes</b> pour un métier : un recruteur sait qu'un serveur prend les commandes. Gardez ce qui vous distingue.</li>
+<li><b>Les compétences sans preuve</b> (« dynamique », « motivé », « sérieux ») : montrez-les plutôt à travers vos expériences.</li>
+<li><b>Les logiciels que tout le monde utilise</b>, sauf si l'annonce les cite.</li>
+<li><b>La mention « Références disponibles sur demande »</b> : elle prend une ligne et n'apporte rien.</li>
+<li><b>Les centres d'intérêt sans lien avec le poste ni rien de particulier à raconter</b>.</li>
+</ul>
+<p>Attention à ne pas créer de vide inexpliqué en supprimant une période entière : une ligne courte vaut mieux qu'un trou (voir <a href="/conseils/trou-dans-le-cv/">Trou dans le CV</a>).</p>
+
+<h2>Raccourcir chaque ligne</h2>
+<p>Une fois le tri fait, le texte restant peut encore être resserré :</p>
+<ul>
+<li><b>Commencez par un verbe d'action</b> et supprimez les « J'ai été chargé de » ou « En charge de la ».</li>
+<li><b>Une idée par ligne</b>, sans phrase complète ni point final.</li>
+<li><b>Regroupez les missions proches</b> en une seule ligne.</li>
+<li><b>Gardez le concret</b> : outils, volumes, taille d'équipe, résultats, à condition qu'ils soient exacts.</li>
+</ul>
+<div class="modele"><p><b>Avant :</b> Vendeuse – Boutique de prêt-à-porter (exemple fictif) – 2021 – 2025<br>
+– J'étais en charge de l'accueil des clients dans le magasin<br>
+– J'étais également chargée de les conseiller sur les produits<br>
+– Je m'occupais de l'encaissement des achats<br>
+– J'ai participé à la réception des livraisons et à la mise en rayon<br>
+– Je réalisais aussi les vitrines du magasin</p>
+<p><b>Après, pour un poste de conseillère de vente :</b> Vendeuse – Boutique de prêt-à-porter (exemple fictif) – 2021 – 2025<br>
+– Accueil, conseil et vente en boutique, encaissement<br>
+– Réception des livraisons, mise en rayon et réalisation des vitrines</p></div>
+<p>Cinq lignes deviennent deux, et rien d'important n'a disparu.</p>
+
+<h2>Gagner de la place avec la mise en page</h2>
+<p>Après le tri, la mise en page peut faire gagner quelques lignes, sans sacrifier la lisibilité :</p>
+<ul>
+<li><b>Marges raisonnables</b> : réduites, mais pas au point que le texte touche le bord de la page.</li>
+<li><b>Une police lisible</b>, sans descendre trop bas en taille : si vous devez plisser les yeux à l'écran, c'est trop petit.</li>
+<li><b>Dates et lieux sur la même ligne</b> que l'intitulé du poste.</li>
+<li><b>Compétences en liste courte</b>, séparées par des virgules ou regroupées par thème, plutôt qu'une ligne par mot.</li>
+<li><b>Pas de barres de niveau ni de graphiques</b> pour les compétences : ils prennent de la place et sont mal lus par les logiciels de recrutement (voir <a href="/conseils/cv-logiciel-recrutement-ats/">CV et logiciels de recrutement</a>).</li>
+<li><b>Une seule colonne ou deux colonnes simples</b> : les mises en page très chargées gaspillent souvent plus d'espace qu'elles n'en font gagner.</li>
+</ul>
+<p>Si le CV dépasse encore, ne réduisez pas la police une fois de plus : revenez à l'étape du tri.</p>
+
+<h2>Les erreurs à éviter</h2>
+<ul>
+<li><b>Tout garder en écrivant plus petit</b> : la page est remplie, mais illisible.</li>
+<li><b>Couper ce que l'annonce demande</b> pour garder ce qui vous plaît : le tri se fait toujours à partir du poste visé.</li>
+<li><b>Supprimer les dates</b> pour gagner de la place : le recruteur en a besoin pour comprendre votre parcours.</li>
+<li><b>Garder la même version pour toutes les offres</b> : ce qu'on coupe pour un poste peut être essentiel pour un autre. Gardez un CV complet pour vous, et tirez-en une version d'une page pour chaque candidature.</li>
+<li><b>Oublier de relire après les coupes</b> : vérifiez que chaque rubrique se comprend encore et qu'il ne reste pas de ligne orpheline en haut d'une deuxième page.</li>
+</ul>
+<p>Pour un premier emploi, où la difficulté est plutôt de remplir la page, voir <a href="/conseils/cv-sans-experience/">CV sans expérience</a>.</p>
+"""},
 ]
 
 CSS = """<style>
