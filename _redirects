@@ -1,4 +1,3 @@
-# Cloudflare Pages : le code du relais et les outils ne sont pas des pages du site
-/worker/*  /404.html  404
-/outils/*  /404.html  404
-/README.md /404.html  404
+# Cloudflare Pages : worker/, outils/ et README.md ne sont pas publiés.
+# Ils sont supprimés à chaque déploiement par la commande de construction du projet Pages
+# (Settings > Build : « rm -rf worker outils README.md »). Pages n'accepte pas le statut 404 ici.
