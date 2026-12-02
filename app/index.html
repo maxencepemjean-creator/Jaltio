@@ -112,6 +112,8 @@ body.m .zoom{display:none}
 .page{width:210mm;height:297mm;background:#fff;color:#1f2937;overflow:hidden;box-shadow:0 4px 24px rgba(0,0,0,.12);position:relative;font-size:var(--fs,10.5pt);line-height:1.38;font-family:Inter,Arial,sans-serif;--accent:#1f4e79;outline:none}
 .page h1,.page h2,.page h3,.page p,.page ul{margin:0}
 .page ul{padding-left:1.1em}
+.page ol{margin:0;padding-left:1.4em}
+.page li.eb-li,.page ul.eb-list li,.page ol li{margin-bottom:.12em}
 .cv{display:grid}
 .cv .cv-head{grid-area:head}
 .cv .cv-side{grid-area:side}
@@ -1846,6 +1848,9 @@ button.kpi{cursor:pointer}button.kpi:hover{border-color:#D9C6B3}button.kpi:focus
       </div>
     </div>
     <span class="eb-sep" aria-hidden="true"></span>
+    <button type="button" class="eb-btn eb-tog" id="eb-ul" data-fmt="ul" title="Liste à puces" aria-label="Liste à puces" aria-pressed="false"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1.3" fill="currentColor" stroke="none"/><circle cx="4.5" cy="12" r="1.3" fill="currentColor" stroke="none"/><circle cx="4.5" cy="18" r="1.3" fill="currentColor" stroke="none"/></svg></button>
+    <button type="button" class="eb-btn eb-tog" id="eb-ol" data-fmt="ol" title="Liste numérotée" aria-label="Liste numérotée" aria-pressed="false"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M10 6h10M10 12h10M10 18h10"/><text x="2.5" y="8.5" font-size="7" font-weight="700" fill="currentColor" stroke="none" font-family="Arial,sans-serif">1</text><text x="2.5" y="14.5" font-size="7" font-weight="700" fill="currentColor" stroke="none" font-family="Arial,sans-serif">2</text><text x="2.5" y="20.5" font-size="7" font-weight="700" fill="currentColor" stroke="none" font-family="Arial,sans-serif">3</text></svg></button>
+    <span class="eb-sep" aria-hidden="true"></span>
     <button type="button" class="eb-btn eb-clear" data-fmt="clear" title="Remettre la mise en forme d'origine" aria-label="Effacer la mise en forme"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg></button>
   </div>
   <button class="save-fab" id="save-fab" type="button" title="Enregistrer les modifications faites à la main dans le CV et la lettre"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span id="save-fab-label">Enregistrer mes retouches</span></button>
@@ -3107,6 +3112,7 @@ function lettreFromHtml(html){
   [...root.children].forEach(n => {
     if(n.classList.contains("objet")){ objet = txt(n).replace(/^objet\s*:\s*/i, ""); after = true; return; }
     if(!after || n.classList.contains("sign")) return;
+    if(n.matches("ul,ol")){ const it = [...n.querySelectorAll("li")].map(txt).filter(Boolean); if(it.length) paras.push(it.map((x, i) => (n.matches("ol") ? (i + 1) + ". " : "• ") + x).join("\n")); return; }
     const t = txt(n); if(!t || /^madame,?\s*monsieur,?$/i.test(t)) return;
     paras.push(t);
   });
@@ -4270,9 +4276,70 @@ function ebSize(target, factor){            // taille relative au parent : le CV
   target.style.fontSize = Math.abs(em - 1) < 0.02 ? "" : em.toFixed(3) + "em";
 }
 function ebClear(n){ ["fontSize", "fontFamily", "color", "fontWeight", "fontStyle"].forEach(k => { n.style[k] = ""; }); if(n.getAttribute("style") === "") n.removeAttribute("style"); }
+/* Listes à puces / numérotées. Les listes sans puces du CV (compétences, langues…) reçoivent simplement des puces ou des numéros. */
+function ebListOf(node){
+  const e = node && (node.nodeType === 1 ? node : node.parentElement);
+  const l = e && e.closest("ul,ol");
+  return l && ebPage && ebPage.contains(l) ? l : null;
+}
+const ebListType = l => l ? getComputedStyle(l).listStyleType : "none";
+const EB_LINES = "p,div,h1,h2,h3,h4,h5";
+const EB_KEEP = ".page, .cv, .blk, .cv-head, .cv-side, .cv-main, .exp, .exp-top, section, aside, main, header";
+function ebLine(node){                          // la ligne (paragraphe) où se trouve un point du texte
+  const e = node && (node.nodeType === 1 ? node : node.parentElement); if(!e) return null;
+  const l = e.closest(EB_LINES);
+  return l && ebPage.contains(l) && l !== ebPage && !l.matches(EB_KEEP) && !l.querySelector(EB_LINES + ",ul,ol") ? l : null;
+}
+function ebRetag(l, tag){                       // ul ⇄ ol en gardant le contenu et la mise en forme
+  const n = document.createElement(tag);
+  [...l.attributes].forEach(at => n.setAttribute(at.name, at.value));
+  while(l.firstChild) n.appendChild(l.firstChild);
+  l.replaceWith(n); return n;
+}
+function ebUnlist(l){                           // retire la liste : chaque point redevient un paragraphe
+  const frag_ = document.createDocumentFragment();
+  [...l.children].forEach(li => { const p = document.createElement("p"); if(li.getAttribute("style")) p.setAttribute("style", li.getAttribute("style")); while(li.firstChild) p.appendChild(li.firstChild); frag_.appendChild(p); });
+  l.replaceWith(frag_);
+}
+function ebList(kind, r){
+  const tag = kind === "ol" ? "ol" : "ul", want = kind === "ol" ? "decimal" : "disc";
+  const l = ebListOf(r.startContainer);
+  if(l){
+    const lt = ebListType(l);
+    if(lt === "none"){ l.style.listStyleType = want; l.style.paddingLeft = kind === "ol" ? "1.4em" : "1.1em"; l.classList.add("eb-list"); return; }   // liste invisible du modèle (compétences…)
+    if(l.classList.contains("eb-list")){
+      if(lt === want){ l.style.listStyleType = ""; l.style.paddingLeft = ""; l.classList.remove("eb-list"); if(l.getAttribute("style") === "") l.removeAttribute("style"); }
+      else { l.style.listStyleType = want; l.style.paddingLeft = kind === "ol" ? "1.4em" : "1.1em"; }
+      return;
+    }
+    if(l.tagName.toLowerCase() === tag && lt === want){ ebUnlist(l); return; }       // même bouton : on enlève la liste
+    const n = l.tagName.toLowerCase() === tag ? l : ebRetag(l, tag);
+    if(getComputedStyle(n).listStyleType !== want) n.style.listStyleType = want;
+    return;
+  }
+  // Lignes ordinaires : chaque paragraphe sélectionné devient un point de la liste
+  const first = ebLine(r.startContainer);
+  if(!first){ ebTip(_t("Cliquez dans un paragraphe pour en faire une liste.")); return; }
+  const lines = [first];
+  if(!r.collapsed){
+    let n = first.nextElementSibling;
+    while(n && r.intersectsNode(n)){ if(n.matches(EB_LINES) && !n.matches(EB_KEEP) && !n.querySelector(EB_LINES + ",ul,ol")) lines.push(n); else break; n = n.nextElementSibling; }
+  }
+  const list = document.createElement(tag);
+  first.before(list);
+  lines.forEach(line => {
+    const li = document.createElement("li");
+    if(line.getAttribute("style")) li.setAttribute("style", line.getAttribute("style"));
+    while(line.firstChild) li.appendChild(line.firstChild);
+    list.appendChild(li); line.remove();
+  });
+  const t = list.querySelector("li"), rr = document.createRange(); rr.selectNodeContents(t); rr.collapse(false);
+  const sel = getSelection(); sel.removeAllRanges(); sel.addRange(rr);
+}
 function ebApply(kind, val){
   if(!ebRestore()){ ebTip(_t("Cliquez d'abord dans le texte à modifier (ou sélectionnez-le).")); return; }
   const sel = getSelection(), r = sel.getRangeAt(0);
+  if(kind === "ul" || kind === "ol"){ ebList(kind, r); const s3 = getSelection(); if(s3.rangeCount) ebRange = s3.getRangeAt(0).cloneRange(); markDirty(); onEditSave(); return; }
   if(r.collapsed){
     // Aucun texte sélectionné : on modifie toute la ligne où se trouve le curseur
     const b = ebBlock(r.startContainer);
@@ -4338,6 +4405,9 @@ function ebSync(){
   $("#eb-bold").setAttribute("aria-pressed", parseInt(cs.fontWeight, 10) >= 600 ? "true" : "false");
   $("#eb-italic").setAttribute("aria-pressed", cs.fontStyle === "italic" ? "true" : "false");
   $("#eb-cbar").style.background = ebState.color;
+  const lst = ebListOf(e), lt = ebListType(lst), shown = lst && lt !== "none";
+  $("#eb-ul").setAttribute("aria-pressed", shown && lt !== "decimal" ? "true" : "false");
+  $("#eb-ol").setAttribute("aria-pressed", shown && lt === "decimal" ? "true" : "false");
 }
 document.addEventListener("selectionchange", () => { if(ebActive) requestAnimationFrame(ebSync); });
 function ebClosePops(except){ ["#eb-font-pop", "#eb-size-pop", "#eb-color-pop"].forEach(id => { if(id !== except){ $(id).hidden = true; } }); ["#eb-font-btn", "#eb-size-btn", "#eb-color-btn"].forEach(id => $(id).setAttribute("aria-expanded", $(id.replace("-btn", "-pop")).hidden ? "false" : "true")); }
@@ -6598,7 +6668,7 @@ const TOUR = [
   { view:"create", target:["#step-key"], title:_t("Votre code d'accès"), text:_t("<p>Saisissez ici le code d'accès qu'on vous a donné, puis « Enregistrer ». Il reste sur cet appareil.</p>") },
   { view:"parcours", target:["#step-parcours"], title:_t("Votre parcours"), text:_t("<p>Tout commence ici. Importez votre CV actuel (PDF, Word ou une simple photo), ou racontez votre parcours à l'écrit ou à voix haute.</p><p>") + BRAND.name + _t(" n'invente rien : il part uniquement de ce que vous lui donnez.</p>") },
   { view:"create", target:["#step-offre"], title:_t("L'offre d'emploi"), text:_t("<p>Pour chaque offre, collez le <b>lien de l'annonce</b> (Hellowork, France Travail, Indeed…), et son <b>texte</b> si le lien ne se lit pas, puis cliquez sur <b>« Créer mon CV adapté »</b>.</p><p>Comptez 30 secondes à 1 minute.</p>"), mtext:_t("<p>Pour chaque offre, collez le <b>lien de l'annonce</b>, et son <b>texte</b> si le lien ne se lit pas, puis touchez <b>« Créer mon CV adapté »</b> (30 secondes à 1 minute).</p><p>Votre CV s'affiche ensuite : touchez <b>« Je veux changer quelque chose »</b> pour le faire corriger, à l'écrit ou à la voix, ou <b>« C'est parfait, je l'envoie »</b>.</p>") },
-  { view:"create", target:["#preview"], desktop:true, sample:true, title:_t("Votre CV et votre lettre"), text:_t("<ul><li>Pour corriger un mot, <b>cliquez directement dans le texte</b>. Une barre apparaît en bas pour la police, la taille et la couleur.</li><li>Cliquez ensuite sur <b>« Enregistrer mes retouches »</b>.</li><li>Pour un changement plus important, écrivez ce qui ne va pas dans « Que voulez-vous corriger ? ».</li><li>Les anciennes versions restent dans « Revenir à une version précédente ».</li></ul>") },
+  { view:"create", target:["#preview"], desktop:true, sample:true, title:_t("Votre CV et votre lettre"), text:_t("<ul><li>Pour corriger un mot, <b>cliquez directement dans le texte</b>. Une barre apparaît en bas pour la police, la taille, la couleur et les listes à puces ou numérotées.</li><li>Cliquez ensuite sur <b>« Enregistrer mes retouches »</b>.</li><li>Pour un changement plus important, écrivez ce qui ne va pas dans « Que voulez-vous corriger ? ».</li><li>Les anciennes versions restent dans « Revenir à une version précédente ».</li></ul>") },
   { view:"apps", target:["#rail [data-goto=apps]", "#tabbar [data-tab=apps]"], title:_t("Mes candidatures"), text:_t("<p>Chaque CV créé y est rangé. Vous indiquez quand vous l'avez envoyé : ") + BRAND.name + _t(" vous rappelle de relancer au bout d'une semaine, vous aide à préparer l'entretien, et peut imprimer le récapitulatif de vos démarches pour France Travail.</p><p>Vos CV et vos lettres sont aussi rangés dans « Mes documents ».</p>") },
   { view:"create", target:["#fab", "#tabbar [data-tab=coach]"], title:_t("Votre coach"), text:_t("<p>Posez-lui toutes vos questions : « mon accroche est-elle bonne ? », « que répondre si on me demande mes défauts ? ». Il peut appliquer ses conseils à votre CV ou à votre lettre en un clic.</p>") },
   { view:"create", target:["#btn-apply"], desktop:true, title:_t("Prêt à postuler ?"), text:_t("<p>Quand le CV vous plaît, <b>« Préparer ma candidature »</b> regroupe la dernière relecture, les PDF à télécharger et le message à envoyer au recruteur.</p>") },
