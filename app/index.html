@@ -5014,8 +5014,18 @@ document.addEventListener("click", e => { if(e.target.closest("[data-railtoggle]
 document.addEventListener("keydown", e => {
   if((e.metaKey || e.ctrlKey) && !e.shiftKey && !e.altKey && (e.key === "s" || e.key === "S") && !isM()){ e.preventDefault(); setRail(!document.body.classList.contains("rail-off")); }
 });
-$("#rail-edge").addEventListener("mouseenter", () => { if(document.body.classList.contains("rail-off")) document.body.classList.add("rail-peek"); });
-$("#rail").addEventListener("mouseleave", () => document.body.classList.remove("rail-peek"));
+/* Barre repliée : elle s'ouvre par-dessus au survol du bord gauche (souris seulement) et se referme dès qu'on s'en éloigne,
+   qu'on clique ailleurs ou qu'on appuie sur Échap — elle ne doit jamais rester bloquée sur le CV (écrans tactiles, souris rapide). */
+const railPeek = on => document.body.classList.toggle("rail-peek", !!on && document.body.classList.contains("rail-off"));
+$("#rail-edge").addEventListener("pointerenter", e => { if(e.pointerType === "mouse") railPeek(true); });
+$("#rail").addEventListener("pointerleave", e => { if(e.pointerType === "mouse") railPeek(false); });
+document.addEventListener("pointermove", e => {
+  if(e.pointerType !== "mouse" || !document.body.classList.contains("rail-off")) return;
+  if(!document.body.classList.contains("rail-peek")){ if(e.clientX <= 8 && !isM()) railPeek(true); return; }
+  if(e.clientX > $("#rail").getBoundingClientRect().right + 24) railPeek(false);
+}, { passive:true });
+document.addEventListener("pointerdown", e => { if(document.body.classList.contains("rail-peek") && !e.target.closest("#rail, #rail-edge")) railPeek(false); });
+document.addEventListener("keydown", e => { if(e.key === "Escape") railPeek(false); });
 document.querySelectorAll("#rail [data-coach]").forEach(b => b.addEventListener("click", () => { openChat(!document.body.classList.contains("chat-open")); }));
 /* Accueil : date et chiffres */
 /* ===================== Accueil : tableau de bord ===================== */
