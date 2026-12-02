@@ -200,6 +200,24 @@ async function lire(env, cle, fenetre) {
 }
 async function sous_limite(env, cle, [max, fenetre]) { return (await compter(env, cle, fenetre)) <= max; }
 
+// Demandes à Claude en cours, par code d'accès (02/12/2026). Le quota est lu AVANT l'appel et décompté APRÈS : sans ce compteur,
+// des requêtes lancées en même temps lisaient toutes le même total et passaient (ex. 40 CV d'un coup sur un compte Free à 3 CV).
+// Chaque demande prend une place, la rend à la fin ; les places prises comptent comme déjà consommées dans le contrôle du quota.
+// Une place jamais rendue (Worker coupé, onglet fermé) est oubliée au plus tard EN_COURS_DUREE secondes après la première.
+const EN_COURS_MAX = 4;
+const EN_COURS_DUREE = 300;
+async function prendrePlace(env, h) {
+  const s = Math.floor(Date.now() / 1000);
+  const row = await env.DB.prepare(
+    "INSERT INTO rate (k, n, exp) VALUES (?1, 1, ?2) ON CONFLICT(k) DO UPDATE SET " +
+    "n = CASE WHEN exp < ?3 THEN 1 ELSE n + 1 END, exp = CASE WHEN exp < ?3 THEN ?2 ELSE exp END RETURNING n"
+  ).bind("vol:" + h, s + EN_COURS_DUREE, s).first();
+  return row ? row.n : 1;
+}
+async function rendrePlace(env, h) {
+  try { await env.DB.prepare("UPDATE rate SET n = MAX(n - 1, 0) WHERE k = ?1").bind("vol:" + h).run(); } catch (e) {}
+}
+
 /* ---------- Abonnement rattaché au compte ----------
    Un code actif envoyé par un appareil connecté lie l'abonnement au compte (id = SHA-256 de l'e-mail).
    Tout appareil qui se connecte au compte récupère ensuite le bon code : plus de code périmé coincé dans un navigateur. */
@@ -560,15 +578,35 @@ async function relais(request, env, origin) {
     if (tools.length) body.tools = tools;
   }
 
-  // Quota mensuel de l'offre
+  // Une place « en cours » par demande, pour les offres à quota (voir prendrePlace) ; rendue à la fin, quoi qu'il arrive
+  const quota = quotaDe(acces);
+  let enCours = 0;
+  if (env.DB && quota) {
+    const n = await prendrePlace(env, h);
+    if (n > EN_COURS_MAX) {
+      await rendrePlace(env, h);
+      return erreur(429, "Plusieurs demandes sont déjà en cours sur ce compte. Attendez qu'elles se terminent.", origin);
+    }
+    enCours = n - 1;                              // demandes lancées avant celle-ci et pas encore terminées
+  }
+  try {
+    return await appelClaude(env, origin, acces, h, recu, body, poids, quota, enCours);
+  } finally {
+    if (env.DB && quota) await rendrePlace(env, h);
+  }
+}
+
+async function appelClaude(env, origin, acces, h, recu, body, poids, quota, enCours) {
+  // Quota mensuel de l'offre (les demandes encore en cours comptent comme déjà consommées)
   let generation = body.max_tokens > SEUIL_GENERATION;
-  const mois = moisCourant(), quota = quotaDe(acces);
+  const mois = moisCourant();
   // Free : la lettre offerte (quota.lettres) est accordée tant qu'elle n'a pas été utilisée. L'appli indique ce qu'elle demande
   // (champ « jaltio.cible », jamais transmis à Claude) : « lettre » = rédiger la lettre d'un CV déjà fait (ne consomme pas de CV).
   const cible = String((recu.jaltio && recu.jaltio.cible) || "");
   let lettreOK = false, lettreSeule = false;
   if (env.DB && quota) {
-    const u = await usage(env, h, quota.vie ? null : mois);
+    const u0 = await usage(env, h, quota.vie ? null : mois);
+    const u = { generations: u0.generations + enCours, autres: u0.autres + enCours, lettres: u0.lettres == null ? null : u0.lettres + enCours };
     const lettresRestantes = (quota.lettres || 0) - (u.lettres == null ? (quota.lettres || 0) : u.lettres);   // colonne absente : lettre refusée
     if (quota.vie) {
       const plus = acces.offre === "free" ? " Passez à Jaltio Essentiel pour continuer : jaltio.fr/forfaits/" : "";
@@ -1004,14 +1042,20 @@ async function webhookStripe(request, env) {
   if (!v1.some(s => egal(s, attendu))) return json({ error: "Signature invalide." }, 400);
 
   let ev; try { ev = JSON.parse(brut); } catch (e) { return json({ error: "Illisible." }, 400); }
-  const o = (ev && ev.data && ev.data.object) || {};
+  const o0 = (ev && ev.data && ev.data.object) || {};
   if (ev.type === "checkout.session.completed") {
-    const code = await enregistrerSession(env, o);
-    if (code && !(await envoyerCode(env, o.id, emailSession(o))))
+    const code = await enregistrerSession(env, o0);
+    if (code && !(await envoyerCode(env, o0.id, emailSession(o0))))
       return json({ error: "Envoi de l'e-mail impossible pour l'instant." }, 500);   // Stripe renverra l'événement plus tard
   } else if (ev.type === "customer.subscription.updated" || ev.type === "customer.subscription.deleted") {
+    // Stripe ne garantit pas l'ordre des événements : un ancien « updated (active) » arrivé après un « deleted » rouvrirait l'accès.
+    // On relit donc l'état actuel de l'abonnement chez Stripe (02/12/2026) ; en cas d'échec, on garde le contenu de l'événement.
+    let o = o0;
+    if (env.STRIPE_KEY && typeof o0.id === "string") {
+      try { const r = await stripe(env, "GET", "/v1/subscriptions/" + encodeURIComponent(o0.id)); if (r.ok && r.d && r.d.id === o0.id) o = r.d; } catch (e) {}
+    }
     // past_due : Stripe retente le prélèvement, on laisse l'accès pendant les relances
-    const actif = ev.type === "customer.subscription.updated" && ["active", "trialing", "past_due"].includes(o.status) ? 1 : 0;
+    const actif = ["active", "trialing", "past_due"].includes(o.status) && !(ev.type === "customer.subscription.deleted" && o === o0) ? 1 : 0;
     // fin = date de fin d'accès : prévue (résiliation en fin de période), réelle (abonnement terminé), ou vide (abonnement en cours)
     let fin = null;
     if (!actif) fin = (o.ended_at || o.canceled_at || Math.floor(Date.now() / 1000)) * 1000;
