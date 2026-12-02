@@ -6650,7 +6650,7 @@ function hideGate(){
   if(msgHome) msgHome.parent.insertBefore($("#sync-msg"), msgHome.next);
   $("#sync-go").textContent = _t("Activer la synchronisation");
   $("#gate").hidden = true; document.body.classList.remove("gate-open");
-  if(!store.get("tourSeen", false) && !history.length && !profiles.some(p => str(p.parcours).length >= 80)) setTimeout(() => { if($("#ap").hidden && $("#msg-dlg").hidden && $("#gate").hidden) startAccueil(); }, 500);
+  if(!store.get("tourSeen", false) && !history.length && !profiles.some(p => str(p.parcours).length >= 80)) accueilQuandLibre(500);
 }
 const syncAvailableNow = () => !!(window.crypto && crypto.subtle && crypto.getRandomValues);
 function syncResetForm(){ ["#sync-pw", "#sync-pw2", "#sync-code"].forEach(s => { $(s).value = ""; }); $("#sync-ok").checked = false; $("#sync-new").hidden = true; }
@@ -6870,6 +6870,19 @@ const ONB = [
 ];
 let onbI = 0, onbAttente = null;
 function onbNecessaire(){ return !store.get("onbFait", false) && !history.length && !profiles.some(p => str(p.parcours).length >= 80); }
+/* Lance l'accueil (questions de bienvenue puis visite) dès qu'aucune fenêtre ne le gêne, au lieu d'y renoncer
+   si un message est ouvert à ce moment-là (création de compte, données d'un autre compte…) : on réessaie pendant 2 minutes. */
+let accueilT = 0;
+function accueilQuandLibre(delai){
+  clearTimeout(accueilT); const fin = Date.now() + 120000;
+  const essai = () => {
+    if(store.get("tourSeen", false) || history.length) return;
+    const libre = $("#ap").hidden && $("#msg-dlg").hidden && $("#gate").hidden && $("#onb").hidden && $("#tour").hidden && !document.body.classList.contains("modal-open");
+    if(libre){ startAccueil(); return; }
+    if(Date.now() < fin) accueilT = setTimeout(essai, 600);
+  };
+  accueilT = setTimeout(essai, delai);
+}
 function startAccueil(){ if(onbNecessaire()) ouvrirOnb(); else startTour(); }
 function ouvrirOnb(){
   if(document.body.classList.contains("chat-open")) openChat(false);
@@ -7037,7 +7050,7 @@ if(new URLSearchParams(location.search).has("resilier")){
     finally{ setTimeout(() => { $("#otp-renvoi").disabled = false; }, 30000); }
   });
 })();
-if(firstVisit) setTimeout(() => { if($("#ap").hidden && $("#msg-dlg").hidden && $("#gate").hidden) startAccueil(); }, 700);
+if(firstVisit) accueilQuandLibre(700);
 window.__cvx = { renderAll, showTab, cleanHex, linesDiff, purgeOld, setView, resultatsBlock, statusOf, groupsFor }; // utilisé pour les tests
 })();
 </script>
