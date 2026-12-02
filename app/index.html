@@ -6107,7 +6107,27 @@ async function syncCall(path, body, withCode){
 }
 
 /* ----- État, texte et affichage ----- */
-function syncSave(){ try{ if(syncSt) localStorage.setItem("cvx_sync", JSON.stringify(syncSt)); else localStorage.removeItem("cvx_sync"); }catch(e){} }
+function syncSave(){ try{ if(syncSt){ localStorage.setItem("cvx_sync", JSON.stringify(syncSt)); localStorage.setItem("cvx_owner", syncSt.id); } else localStorage.removeItem("cvx_sync"); }catch(e){} }
+/* Ordinateur partagé (02/12/2026) : les données de l'appareil appartiennent au dernier compte connecté (cvx_owner).
+   Un autre compte qui se connecte ne doit jamais les récupérer : on les retire de l'appareil (elles restent dans l'autre compte, en ligne). */
+function wipeLocal(){
+  SYNC_KEYS.concat(["tourSeen", "owner"]).forEach(k => { try{ localStorage.removeItem("cvx_" + k); }catch(e){} });
+  settings.apiKey = codeFraisPaye || ""; history = []; profiles = [];   // garde seulement le code qui vient d'être payé sur cet écran
+  if(codeFraisPaye) saveSettings();
+}
+let codeFraisPaye = "";
+async function donneesAutreCompte(id){      // "garder" | "retirer" | null (annulé)
+  if(!hasLocalData()) return "garder";
+  let owner = ""; try{ owner = localStorage.getItem("cvx_owner") || ""; }catch(e){}
+  if(owner === id) return "garder";
+  if(owner){
+    const v = await askBox({ title:_t("Données d'un autre compte"), html:escHtml(_t("Les CV et candidatures présents sur cet appareil appartiennent à un autre compte. Ils vont être retirés de cet appareil pour ne pas se mélanger aux vôtres. Ils restent dans l'autre compte, en ligne.")),
+      buttons:[{ label:_t("Continuer"), value:"retirer" }, { label:_t("Annuler"), cls:"alt", value:null }] });
+    return v || null;
+  }
+  return await askBox({ title:_t("Des données sont déjà sur cet appareil"), html:escHtml(_t("Des CV et candidatures sont déjà enregistrés sur cet appareil. Sont-ils à vous ? Si cet ordinateur est partagé, ils appartiennent sans doute à quelqu'un d'autre : ne les ajoutez pas à votre compte.")),
+    buttons:[{ label:_t("Non, ils ne sont pas à moi"), value:"retirer" }, { label:_t("Oui, les ajouter à mon compte"), cls:"alt", value:"garder" }, { label:_t("Annuler"), cls:"alt", value:null }] }) || null;
+}
 function maskMail(m){ const [u, d] = m.split("@"); return (u.slice(0, 1) + "•••") + "@" + d; }
 function ago(t){
   const s = Math.max(0, (Date.now() - t) / 1000);
@@ -6388,6 +6408,10 @@ async function syncStart(){
         return;
       }
       if(pw !== $("#sync-pw2").value.normalize("NFKC")){ status("#sync-msg", "err", _t("Les deux mots de passe sont différents.")); $("#sync-pw2").focus(); return; }
+      if(!$("#sync-ok").checked){ status("#sync-msg", "err", _t("Cochez la case pour confirmer que vous avez compris.")); return; }
+      const choixC = await donneesAutreCompte(id);
+      if(!choixC){ status("#sync-msg", "info", _t("Création annulée.")); return; }
+      if(choixC === "retirer") wipeLocal();
       const codeIn = $("#sync-code").value.trim(), code = codeIn || settings.apiKey || "";
       if(!code){ $("#sync-code-box").hidden = false; status("#sync-msg", "err", _t("Entrez votre code d'accès ") + BRAND.name + " (celui qu'on vous a donné) pour créer votre compte."); $("#sync-code").focus(); return; }
       if(!$("#sync-ok").checked){ status("#sync-msg", "err", _t("Cochez la case pour confirmer que vous avez compris.")); return; }
@@ -6417,6 +6441,9 @@ async function syncStart(){
     await clePoser(id, k.auth, k.key);   // à chaque connexion (répare une clé gardée périmée) ; attendu : la page peut se recharger juste après
     const st = { id, auth:k.auth, key:k.key, mail:maskMail(mail), version:g.version, dirty:false, dirtyAt:0, lastSyncAt:Date.now(), err:"" };
     syncResetForm();
+    const choix = await donneesAutreCompte(id);
+    if(!choix){ status("#sync-msg", "info", _t("Connexion annulée.")); return; }
+    if(choix === "retirer") wipeLocal();
     if(!hasLocalData()){ syncSt = st; syncSave(); status("#sync-msg", "ok", _t("Données retrouvées. Chargement…")); syncApply(payload, g.version); return; }
     // Données ici ET en ligne : on fusionne sans rien demander (aucune candidature n'est perdue)
     let merged;
@@ -6963,10 +6990,16 @@ if(new URLSearchParams(location.search).has("resilier")){
       status("#sync-msg", "info", _t("Ce compte a déjà un abonnement Jaltio : l'offre Free n'a pas été activée."));
       return;
     }
+    codeFraisPaye = code;
     settings.apiKey = code; saveSettings(); renderSettings(); store.set("offre", free ? "free" : ""); freeUi(); aboStatut();
     try{ window.history.replaceState(null, "", location.pathname); }catch(e){}
     $("#gate-otp").hidden = true;
-    if(dejaConnecte){
+    // Ordinateur partagé : quelqu'un d'autre est connecté ici → on le déconnecte de cet appareil au lieu de lui donner cet abonnement
+    if(dejaConnecte && syncSt && email && maskMail(email.toLowerCase()) !== syncSt.mail){
+      clearTimeout(syncTimer); clearTimeout(syncRetry); syncSt = null; syncSave(); setSyncUi();
+      $("#gate").hidden = true; showGate(); $("#sync-mail").value = email.toLowerCase();
+    }
+    else if(dejaConnecte){
       syncDirty();
       $("#gate").hidden = true; document.body.classList.remove("gate-open");
       status("#sync-msg", "ok", free ? _t("Offre Free activée sur votre compte.") : _t("Abonnement activé sur votre compte."));
