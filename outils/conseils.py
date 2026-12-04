@@ -650,6 +650,87 @@ Depuis 2024 – Bénévole – Club de handball (exemple fictif)<br>
 </ul>
 <p>Pour un premier emploi, où la difficulté est plutôt de remplir la page, voir <a href="/conseils/cv-sans-experience/">CV sans expérience</a>.</p>
 """},
+{
+"slug": "accroche-cv",
+"titre": "Accroche de CV : exemples par métier et méthode pour l'écrire",
+"court": "Accroche de CV",
+"description": "Accroche de CV : la méthode en 3 parties pour l'écrire en deux ou trois lignes, des exemples par métier (vente, soin, logistique...) et les erreurs à éviter.",
+"date": "2026-12-04",
+"intro": "L'accroche, ce sont les deux ou trois lignes placées sous le titre du CV. C'est souvent le premier texte que le recruteur lit vraiment, juste après le titre du poste. Elle doit lui dire en quelques secondes qui vous êtes, ce que vous apportez et ce que vous cherchez. Voici une méthode simple, puis des exemples par métier à adapter à votre parcours.",
+"corps": """
+<h2>À quoi sert l'accroche (et où la placer)</h2>
+<p>L'accroche se place tout en haut du CV, sous votre nom et le titre du poste visé. Elle fait le lien entre l'annonce et votre parcours : le recruteur comprend tout de suite pourquoi votre candidature le concerne, avant même de lire le détail de vos expériences.</p>
+<p>Elle est particulièrement utile quand :</p>
+<ul>
+<li><b>votre dernier poste ne ressemble pas</b> au poste visé ;</li>
+<li><b>vous débutez</b> et n'avez pas encore d'expérience à mettre en avant ;</li>
+<li><b>vous changez de métier</b> et devez relier l'ancien et le nouveau ;</li>
+<li><b>l'annonce demande un point précis</b> (horaires, permis, disponibilité) que vous voulez montrer tout de suite.</li>
+</ul>
+<p>Elle s'appelle parfois « profil », « résumé » ou « à propos ». Le nom de la rubrique compte peu ; ce qui compte, c'est qu'elle soit courte et tournée vers le poste.</p>
+
+<h2>La méthode en 3 parties</h2>
+<p>Une bonne accroche répond à trois questions, dans cet ordre :</p>
+<ol>
+<li><b>Qui êtes-vous aujourd'hui ?</b> Votre métier ou votre situation, avec l'expérience la plus proche du poste visé.</li>
+<li><b>Qu'apportez-vous ?</b> Deux ou trois compétences ou atouts demandés dans l'annonce, que vous pouvez prouver par votre parcours.</li>
+<li><b>Que cherchez-vous ?</b> Le poste visé, avec le type de contrat ou la disponibilité si c'est utile.</li>
+</ol>
+<div class="modele"><p><b>Trame à compléter :</b><br>
+[Métier ou situation] avec [expérience la plus proche du poste], je maîtrise [compétence 1 demandée] et [compétence 2 demandée]. Je recherche un poste de [intitulé de l'annonce] [précision utile : CDI, temps partiel, disponible immédiatement, permis B...].</p></div>
+<p>Deux ou trois lignes suffisent. Au-delà, le recruteur saute le paragraphe et passe directement aux expériences.</p>
+
+<h2>Exemples d'accroche par métier</h2>
+<p>Tous les exemples ci-dessous concernent des personnes fictives. Reprenez la structure, pas les mots : votre accroche doit décrire votre vrai parcours.</p>
+
+<h3>Vente et commerce</h3>
+<div class="modele"><p><b>Conseillère de vente (personne fictive) :</b> Vendeuse en prêt-à-porter depuis quatre ans, habituée à l'accueil, au conseil client et à l'encaissement. À l'aise avec la mise en rayon et la réalisation des vitrines, je recherche un poste de conseillère de vente en CDI.</p></div>
+
+<h3>Hôtellerie et restauration</h3>
+<div class="modele"><p><b>Serveur (personne fictive) :</b> Serveur en brasserie pendant trois saisons, rapide en service du midi et rigoureux sur l'encaissement. Disponible le soir et le week-end, je recherche un poste de serveur en restaurant traditionnel.</p></div>
+
+<h3>Soin et aide à la personne</h3>
+<div class="modele"><p><b>Aide-soignant (personne fictive) :</b> Aide-soignant diplômé, deux ans d'expérience en établissement pour personnes âgées. Attentif au confort des résidents et habitué au travail en équipe de jour comme de nuit, je recherche un poste en service de soins de suite.</p></div>
+
+<h3>Logistique et entrepôt</h3>
+<div class="modele"><p><b>Préparatrice de commandes (personne fictive) :</b> Préparatrice de commandes en entrepôt depuis trois ans, à l'aise avec la lecture de bons de commande et le scanner. Titulaire du CACES demandé dans l'annonce, je recherche un poste en équipe du matin.</p></div>
+
+<h3>Administratif et accueil</h3>
+<div class="modele"><p><b>Assistant administratif (personne fictive) :</b> Assistant administratif dans une agence immobilière, en charge du courrier, des rendez-vous et du classement. Bonne maîtrise du traitement de texte et du tableur, je recherche un poste d'assistant administratif dans une PME.</p></div>
+
+<h3>Premier emploi ou étudiant</h3>
+<div class="modele"><p><b>Étudiante (personne fictive) :</b> Étudiante en BTS commerce, j'ai découvert la relation client lors de deux stages en magasin et d'un emploi d'été en caisse. Je recherche une alternance de conseillère de vente à partir de septembre.</p></div>
+
+<h3>Reconversion</h3>
+<div class="modele"><p><b>Futur comptable (personne fictive) :</b> Après six ans dans la vente, je termine une formation d'assistant comptable. Habitué aux encaissements, aux inventaires et aux chiffres du magasin, je recherche un premier poste d'assistant comptable en cabinet.</p></div>
+<p>Pour aller plus loin sur ces deux situations, voir <a href="/conseils/cv-sans-experience/">CV sans expérience</a> et <a href="/conseils/cv-reconversion-professionnelle/">Reconversion professionnelle : adapter son CV</a>.</p>
+
+<h2>Adapter l'accroche à chaque offre</h2>
+<p>Une accroche écrite une fois pour toutes finit par ne parler à aucune annonce. Avant chaque candidature :</p>
+<ul>
+<li><b>Reprenez l'intitulé exact du poste</b> tel qu'il est écrit dans l'annonce, s'il correspond à votre profil.</li>
+<li><b>Choisissez les deux compétences</b> que l'annonce met le plus en avant, et vérifiez que votre CV les prouve plus bas.</li>
+<li><b>Ajoutez la précision qui compte</b> pour ce recruteur : horaires décalés, permis, date de disponibilité, secteur géographique.</li>
+<li><b>Gardez les mots de l'annonce</b> quand ils décrivent ce que vous avez vraiment fait : c'est aussi ce que cherchent les logiciels de tri (voir <a href="/conseils/cv-logiciel-recrutement-ats/">CV et logiciels de recrutement</a>).</li>
+</ul>
+<div class="modele"><p><b>Même personne, deux annonces (personne fictive) :</b><br>
+<b>Pour un poste d'hôte de caisse :</b> Vendeur en magasin de sport depuis trois ans, rapide et fiable à l'encaissement, à l'aise avec les clients pressés. Disponible le samedi, je recherche un poste d'hôte de caisse.<br>
+<b>Pour un poste de vendeur conseil :</b> Vendeur en magasin de sport depuis trois ans, je conseille les clients sur le choix du matériel et je participe à la mise en rayon. Je recherche un poste de vendeur conseil en CDI.</p></div>
+<p>Le parcours est le même ; seul l'angle change. La méthode complète est dans <a href="/conseils/adapter-cv-offre/">Adapter son CV à une offre d'emploi</a>.</p>
+
+<h2>Les erreurs à éviter</h2>
+<ul>
+<li><b>Les qualités sans preuve</b> : « dynamique, motivé et sérieux » ne dit rien qu'un autre candidat ne puisse écrire. Montrez plutôt ce que vous avez fait.</li>
+<li><b>Une accroche trop longue</b> : un paragraphe de six lignes ne sera pas lu. Coupez jusqu'à deux ou trois lignes.</li>
+<li><b>Parler de ce que vous attendez avant ce que vous apportez</b> : « Je cherche un poste pour évoluer » intéresse moins le recruteur que ce que vous pouvez faire pour lui.</li>
+<li><b>Viser « tout type de poste »</b> : une accroche vague donne l'impression d'une candidature envoyée partout.</li>
+<li><b>Promettre ce que le CV ne montre pas</b> : chaque compétence de l'accroche doit se retrouver dans vos expériences ou vos formations, et pouvoir être racontée en entretien.</li>
+<li><b>Copier une accroche trouvée en ligne</b> : le recruteur reconnaît vite les formules toutes faites. Les exemples servent de modèle, pas de texte à recopier.</li>
+</ul>
+
+<h2>Accroche du CV et lettre de motivation</h2>
+<p>L'accroche et la lettre ne font pas le même travail. L'accroche résume votre profil en deux ou trois lignes ; la lettre explique pourquoi cette entreprise et ce poste, avec plus de détails. Elles doivent rester cohérentes (même poste visé, mêmes atouts principaux), mais sans répéter les mêmes phrases. Pour la lettre, voir <a href="/conseils/lettre-de-motivation-structure/">la structure d'une lettre de motivation</a>.</p>
+"""},
 ]
 
 CSS = """<style>
