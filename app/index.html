@@ -979,6 +979,33 @@ input[type=text]:focus,input[type=password]:focus,input[type=tel]:focus,input[ty
 .sync-dot.wait{background:var(--accent)} .sync-dot.err{background:var(--danger)} .sync-dot.off{background:#9a8aa0}
 .sync-pill{display:inline-flex;align-items:center;gap:6px;border:0;background:none;color:var(--muted);font:600 12px Inter,Arial,sans-serif;padding:0 2px;min-height:28px;cursor:pointer;margin:-2px 0 6px}
 .sync-pill[hidden]{display:none}
+/* Plusieurs comptes sur un même navigateur */
+.acct-rail{position:relative;margin-top:6px;padding-top:8px;border-top:1px solid #3A2340}
+.acct-rail[hidden],.acct-menu[hidden],.acct-gate[hidden]{display:none}
+.acct-btn{display:flex;align-items:center;gap:10px;width:100%;min-height:48px;padding:6px 10px;border:0;border-radius:10px;background:transparent;color:#E9DCEB;font:500 14px Inter,Arial,sans-serif;text-align:left;cursor:pointer}
+.acct-btn:hover,.acct-btn[aria-expanded="true"]{background:#3A2340}
+.acct-btn:focus-visible{outline:2px solid #F2A93B;outline-offset:2px}
+.acct-txt{display:flex;flex-direction:column;min-width:0;flex:1}
+.acct-txt b,.acct-txt small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.acct-txt small{color:#CDB9CF;font-size:12px}
+.acct-av{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:#F2A93B;color:#2A1A2F;font:700 14px Inter,Arial,sans-serif;text-transform:uppercase}
+.acct-menu{position:absolute;left:0;right:0;bottom:calc(100% + 6px);background:#fff;color:var(--ink);border-radius:14px;box-shadow:0 12px 40px rgba(42,26,47,.28);padding:6px;z-index:90}
+.acct-list{display:flex;flex-direction:column;gap:4px}
+.acct-it{display:flex;align-items:center;gap:10px;width:100%;min-height:48px;padding:6px 10px;border:1px solid transparent;border-radius:10px;background:transparent;color:var(--ink);font:500 14px Inter,Arial,sans-serif;text-align:left;cursor:pointer}
+.acct-it:hover:not([disabled]){background:var(--lilas)}
+.acct-it:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.acct-it[disabled]{cursor:default}
+.acct-it .acct-av{background:var(--brand);color:#fff}
+.acct-it.add .acct-av{background:var(--lilas);color:var(--brand);font-size:20px;font-weight:500}
+.acct-it .acct-txt small{color:var(--muted)}
+.acct-it .acct-etat{margin-left:auto;font-size:12px;color:var(--muted);white-space:nowrap}
+.acct-it .acct-etat.on{color:#1E7A46;font-weight:600}
+.acct-sep{height:1px;background:var(--line);margin:4px 6px}
+.acct-page{margin:12px 0 6px;padding:12px;border:1px solid var(--line);border-radius:12px}
+.acct-titre{margin:0 0 6px}
+.acct-gate{margin:4px 0 14px}
+.acct-gate .acct-list{border:1px solid var(--line);border-radius:12px;padding:4px}
+.acct-ou{margin:10px 0 0}
 .sync-pill .sync-dot{width:8px;height:8px}
 .sync-pill:hover{color:var(--brand)}
 .sync-pill:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:6px}
@@ -1356,6 +1383,12 @@ button.kpi{cursor:pointer}button.kpi:hover{border-color:#D9C6B3}button.kpi:focus
     <a class="gate-logo" href="/?accueil" aria-label="Jaltio, retour au site"><svg class="logo" width="44" height="44" viewBox="0 0 72 72" role="img" aria-label="Logo Jaltio"><rect width="72" height="72" rx="18" fill="#3A2340"/><path d="M15 55H28V44H41V33H55" fill="none" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="50" cy="20" r="6.5" fill="#F2A93B"/></svg><span>Jaltio</span></a>
     <h1 id="gate-title">Connexion à votre espace</h1>
     <p class="hint" style="margin-top:0">Avec l'e-mail et le mot de passe choisis à votre inscription. Pas encore de compte ? <a href="/inscription/?offre=free">Essayer gratuitement</a></p>
+    <div class="status" id="gate-info" role="status"></div>
+    <div class="acct-gate" id="gate-comptes" hidden>
+      <p class="acct-titre"><b>Comptes sur cet appareil</b></p>
+      <div class="acct-list" id="gate-comptes-list"></div>
+      <p class="hint acct-ou">ou connectez-vous avec un autre compte :</p>
+    </div>
     <div id="gate-otp" hidden>
       <p class="hint" id="otp-txt" style="margin-top:0"></p>
       <label for="otp-in">Code de validation (6 chiffres)</label>
@@ -1403,6 +1436,10 @@ button.kpi{cursor:pointer}button.kpi:hover{border-color:#D9C6B3}button.kpi:focus
   <button class="rail-it" type="button" data-goto="aide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14M12 17.5v.01"/></svg><span>Aide et contact</span></button>
   <div class="rail-sync"><button class="sync-pill app-ui" id="sync-pill" type="button" data-goto="compte" hidden><span class="sync-dot" aria-hidden="true"></span><span id="sync-pill-txt"></span></button></div>
   <button class="rail-it rail-acc" type="button" data-goto="compte"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg><span>Mon compte</span></button>
+  <div class="acct-rail" id="acct-rail" hidden>
+    <button class="acct-btn" id="acct-btn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="acct-menu" title="Changer de compte"><span class="acct-av" aria-hidden="true"></span><span class="acct-txt"><b class="acct-nom"></b><small class="acct-mail"></small></span><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 15l5 5 5-5M7 9l5-5 5 5"/></svg></button>
+    <div class="acct-menu" id="acct-menu" role="menu" hidden></div>
+  </div>
 </nav>
 <div class="rail-edge app-ui" id="rail-edge" aria-hidden="true"></div>
 <button class="rail-open app-ui" id="rail-open" type="button" data-railtoggle aria-label="Afficher le menu" title="Afficher le menu (⌘ S / Ctrl S)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16"/></svg></button>
@@ -1719,6 +1756,11 @@ button.kpi{cursor:pointer}button.kpi:hover{border-color:#D9C6B3}button.kpi:focus
     <div id="sync-on" hidden>
       <p class="sync-state"><span class="sync-dot" id="sync-dot" aria-hidden="true"></span><b id="sync-line" role="status" aria-live="polite">Synchronisation activée</b></p>
       <p class="hint" id="sync-who" style="margin-top:0"></p>
+      <div class="acct-page">
+        <p class="acct-titre"><b>Comptes sur cet appareil</b></p>
+        <div class="acct-list" id="acct-page"></div>
+        <p class="hint" style="margin-top:6px">Plusieurs personnes peuvent utiliser Jaltio sur ce navigateur : chacune retrouve ses CV et candidatures, sans mélange. Pour la sécurité, le mot de passe est redemandé après 30 jours sans utilisation.</p>
+      </div>
       <div class="row" style="margin-top:10px">
         <button class="btn" id="sync-now" type="button">Synchroniser maintenant</button>
         <button class="btn" id="sync-out" type="button">Se déconnecter de cet appareil</button>
@@ -5987,7 +6029,8 @@ function exportData(){
   }
   // Le code d'accès n'est jamais mis dans l'export, ni les réglages de synchro
   try{ const s = JSON.parse(data.cvx_settings || "{}"); delete s.apiKey; data.cvx_settings = JSON.stringify(s); }catch(e){}
-  delete data.cvx_lastBackup; delete data.cvx_sync;
+  delete data.cvx_lastBackup; delete data.cvx_sync; delete data.cvx_comptes; delete data.cvx_owner;   // ni les autres comptes de l'appareil
+  Object.keys(data).forEach(k => { if(k.indexOf("cvx_range_") === 0) delete data[k]; });
   const file = { app:"jalon", version:1, date:new Date().toISOString(), data };
   const blob = new Blob([JSON.stringify(file)], { type:"application/json" });
   const a = document.createElement("a");
@@ -6009,7 +6052,7 @@ $("#file-restore").addEventListener("change", async e => {
   if(!(await ask(_t("Importer le fichier du ") + fmtDay(Date.parse(file.date) || Date.now()) + _t(" ? Les données actuelles de cet appareil seront remplacées."), { ok:_t("Importer") }))) return;
   const key = settings.apiKey;
   syncApplying = true;
-  Object.keys(file.data).forEach(k => { if(k.indexOf("cvx_") === 0 && k !== "cvx_sync" && typeof file.data[k] === "string") try{ localStorage.setItem(k, file.data[k]); }catch(err){} });
+  Object.keys(file.data).forEach(k => { if(k.indexOf("cvx_") === 0 && !["cvx_sync", "cvx_comptes", "cvx_owner"].includes(k) && k.indexOf("cvx_range_") !== 0 && typeof file.data[k] === "string") try{ localStorage.setItem(k, file.data[k]); }catch(err){} });
   try{ const s = JSON.parse(localStorage.getItem("cvx_settings") || "{}"); s.apiKey = key; localStorage.setItem("cvx_settings", JSON.stringify(s)); }catch(err){}
   if(syncSt){ syncSt.dirty = true; syncSt.dirtyAt = Date.now(); syncSave(); }   // le fichier importé sera envoyé à la prochaine synchro
   location.reload();
@@ -6107,24 +6150,211 @@ async function syncCall(path, body, withCode){
 }
 
 /* ----- État, texte et affichage ----- */
-function syncSave(){ try{ if(syncSt){ localStorage.setItem("cvx_sync", JSON.stringify(syncSt)); localStorage.setItem("cvx_owner", syncSt.id); } else localStorage.removeItem("cvx_sync"); }catch(e){} }
-/* Ordinateur partagé (02/12/2026) : les données de l'appareil appartiennent au dernier compte connecté (cvx_owner).
-   Un autre compte qui se connecte ne doit jamais les récupérer : on les retire de l'appareil (elles restent dans l'autre compte, en ligne). */
-function wipeLocal(){
-  SYNC_KEYS.concat(["tourSeen", "owner"]).forEach(k => { try{ localStorage.removeItem("cvx_" + k); }catch(e){} });
+function syncSave(){
+  try{
+    if(syncSt){ localStorage.setItem("cvx_sync", JSON.stringify(syncSt)); localStorage.setItem("cvx_owner", syncSt.id); compteMaj(syncSt.id, { mail:syncSt.mail, sync:syncSt, usedAt:Date.now() }); }
+    else localStorage.removeItem("cvx_sync");
+  }catch(e){}
+}
+/* ----- Plusieurs comptes sur un même navigateur (07/12/2026) -----
+   Le compte actif garde ses données dans les clés habituelles (cvx_profiles, cvx_history…).
+   Les autres comptes de l'appareil sont « rangés » : la liste (e-mail masqué, session) dans cvx_comptes,
+   leurs données dans IndexedDB (bien plus de place que localStorage). Règle absolue : rien n'est retiré
+   de l'appareil sans avoir d'abord été rangé et relu. Session : 30 jours sans utilisation → mot de passe redemandé. */
+const COMPTE_KEYS = SYNC_KEYS.concat(["tourSeen"]);
+const SESSION_MS = 30 * 864e5, SANS_COMPTE = "sans-compte";
+function comptesLire(){ try{ const l = JSON.parse(localStorage.getItem("cvx_comptes") || "[]"); return Array.isArray(l) ? l.filter(c => c && c.id) : []; }catch(e){ return []; } }
+function comptesEcrire(l){ try{ localStorage.setItem("cvx_comptes", JSON.stringify(l)); return true; }catch(e){ return false; } }
+function compteMaj(id, champs){
+  if(!id || id === SANS_COMPTE) return null;
+  const l = comptesLire(); let c = l.find(x => x.id === id);
+  if(!c){ c = { id }; l.push(c); }
+  Object.assign(c, champs); comptesEcrire(l); return c;
+}
+function sessionExpiree(c){ return !c || !c.sync || !c.usedAt || Date.now() - c.usedAt > SESSION_MS; }
+function proprietaire(){ try{ return localStorage.getItem("cvx_owner") || ""; }catch(e){ return ""; } }
+/* Données rangées : IndexedDB, avec repli sur localStorage si le navigateur le refuse */
+function rangeDb(){
+  return new Promise((ok, ko) => {
+    if(!window.indexedDB) return ko(new Error("indexedDB"));
+    let r; try{ r = indexedDB.open("jaltio-comptes", 1); }catch(e){ return ko(e); }
+    r.onupgradeneeded = () => { try{ r.result.createObjectStore("comptes"); }catch(e){} };
+    r.onsuccess = () => ok(r.result); r.onerror = () => ko(r.error || new Error("indexedDB"));
+  });
+}
+async function rangeOp(mode, fn){
+  const db = await rangeDb();
+  try{
+    return await new Promise((ok, ko) => {
+      const tx = db.transaction("comptes", mode); let res;
+      const q = fn(tx.objectStore("comptes")); if(q) q.onsuccess = () => { res = q.result; };
+      tx.oncomplete = () => ok(res); tx.onerror = tx.onabort = () => ko(tx.error || new Error("indexedDB"));
+    });
+  }finally{ try{ db.close(); }catch(e){} }
+}
+async function rangeGet(id){
+  try{ const v = await rangeOp("readonly", st => st.get(id)); if(v) return v; }catch(e){}
+  try{ const s = localStorage.getItem("cvx_range_" + id); return s ? JSON.parse(s) : null; }catch(e){ return null; }
+}
+async function rangePut(id, v){
+  try{ await rangeOp("readwrite", st => st.put(v, id)); try{ localStorage.removeItem("cvx_range_" + id); }catch(e){} return; }
+  catch(e){ localStorage.setItem("cvx_range_" + id, JSON.stringify(v)); }      // lève une erreur si la mémoire est pleine
+}
+async function rangeSuppr(id){
+  try{ await rangeOp("readwrite", st => st.delete(id)); }catch(e){}
+  try{ localStorage.removeItem("cvx_range_" + id); }catch(e){}
+}
+function donneesLocales(){ const d = {}; COMPTE_KEYS.forEach(k => { try{ const v = localStorage.getItem("cvx_" + k); if(v !== null) d[k] = v; }catch(e){} }); return d; }
+const ERR_RANGEMENT = "Impossible de mettre de côté les données de l'autre compte sur cet appareil. Rien n'a été effacé. Libérez de la place (supprimez d'anciens CV) ou utilisez un autre navigateur.";
+/* Range les données présentes sur l'appareil sous le compte à qui elles appartiennent (lève une erreur si ce n'est pas sûr) */
+async function rangerActif(){
+  const id = proprietaire() || SANS_COMPTE, data = donneesLocales();
+  const prev = comptesLire().find(c => c.id === id);
+  const sess = (syncSt && syncSt.id === id) ? syncSt : ((prev && prev.sync) || null);
+  if(Object.keys(data).length){
+    const v = { data, savedAt:Date.now() };
+    try{ await rangePut(id, v); }catch(e){ throw new Error(_t(ERR_RANGEMENT)); }
+    const relu = await rangeGet(id);
+    if(!relu || JSON.stringify(relu.data) !== JSON.stringify(data)) throw new Error(_t(ERR_RANGEMENT));
+  }
+  if(id !== SANS_COMPTE) compteMaj(id, { mail:(sess && sess.mail) || (prev && prev.mail) || "", sync:sess, usedAt:sess ? Date.now() : ((prev && prev.usedAt) || 0) });
+}
+function viderLocal(){
+  COMPTE_KEYS.concat(["owner", "sync"]).forEach(k => { try{ localStorage.removeItem("cvx_" + k); }catch(e){} });
   settings.apiKey = codeFraisPaye || ""; history = []; profiles = [];   // garde seulement le code qui vient d'être payé sur cet écran
   if(codeFraisPaye) saveSettings();
 }
+/* Ordinateur partagé (02/12/2026, revu le 07/12) : les données de l'appareil appartiennent au dernier compte connecté (cvx_owner).
+   Un autre compte qui se connecte ne doit jamais les récupérer : elles sont rangées (pas effacées), et reviennent quand ce compte se reconnecte. */
+async function wipeLocal(){ await rangerActif(); viderLocal(); }
+/* Remet sur l'appareil les données rangées d'un compte. false s'il n'y avait rien de rangé. */
+async function restaurerRange(id){
+  const r = await rangeGet(id);
+  if(!r || !r.data) return false;
+  try{
+    COMPTE_KEYS.forEach(k => { if(typeof r.data[k] === "string") localStorage.setItem("cvx_" + k, r.data[k]); else localStorage.removeItem("cvx_" + k); });
+    localStorage.setItem("cvx_owner", id);
+  }catch(e){ throw new Error(_t("La mémoire du navigateur est pleine : impossible de remettre les données de ce compte. Elles restent rangées sur cet appareil.")); }
+  await rangeSuppr(id);
+  history = store.get("history", []); profiles = store.get("profiles", []);
+  return true;
+}
+/* Session de 30 jours : au-delà, le compte actif doit retaper son mot de passe (ses données restent sur l'appareil) */
+(function(){
+  if(!syncSt || !syncSt.id) return;
+  const c = comptesLire().find(x => x.id === syncSt.id);
+  if(!c){ compteMaj(syncSt.id, { mail:syncSt.mail, sync:syncSt, usedAt:Date.now() }); return; }   // appareil d'avant le 07/12 : la session démarre maintenant
+  if(!sessionExpiree(c)) return;
+  compteMaj(syncSt.id, { sync:null });
+  syncSt = null; try{ localStorage.removeItem("cvx_sync"); }catch(e){}
+  try{ sessionStorage.setItem("jaltio_gate_msg", _t("Pour votre sécurité, retapez votre mot de passe : vous ne vous étiez pas servi de ce compte depuis plus de 30 jours.")); }catch(e){}
+})();
+/* Changer de compte / ajouter un compte : le compte actif est rangé (après un dernier envoi de ses modifications), puis la page se recharge */
+let basculeEnCours = false;
+async function quitterCompteActif(){
+  if(syncSt && syncSt.dirty && navigator.onLine !== false && !syncBusy){
+    try{ syncBusy = true; await syncPush((await syncCall("meta", { id:syncSt.id })).version); }catch(e){ /* les modifications partent avec le compte rangé : envoyées à son retour */ }
+    finally{ syncBusy = false; }
+  }
+  await rangerActif();                       // lève une erreur si ce n'est pas sûr : rien n'est retiré
+  clearTimeout(syncTimer); clearTimeout(syncRetry); syncSt = null;   // plus aucune synchro avant le rechargement (jamais d'envoi de données vides)
+  viderLocal();
+}
+async function basculerCompte(id){
+  if(basculeEnCours) return; basculeEnCours = true;
+  fermerMenuComptes();
+  const c = comptesLire().find(x => x.id === id);
+  try{ await quitterCompteActif(); }
+  catch(e){ basculeEnCours = false; notify(e.message || _t(ERR_RANGEMENT)); return; }
+  try{ await restaurerRange(id); }
+  catch(e){ try{ sessionStorage.setItem("jaltio_gate_msg", e.message); }catch(err){} location.replace(location.pathname); return; }
+  if(c && !sessionExpiree(c)){
+    try{ localStorage.setItem("cvx_sync", JSON.stringify(c.sync)); localStorage.setItem("cvx_owner", id); }catch(e){}
+    compteMaj(id, { usedAt:Date.now() });
+  } else {
+    if(c) compteMaj(id, { sync:null });
+    try{ sessionStorage.setItem("jaltio_gate_msg", _t("Retapez le mot de passe du compte ") + ((c && c.mail) || "") + "."); }catch(e){}
+  }
+  location.replace(location.pathname);
+}
+async function ajouterCompte(){
+  if(basculeEnCours) return; basculeEnCours = true;
+  fermerMenuComptes();
+  try{ await quitterCompteActif(); }
+  catch(e){ basculeEnCours = false; notify(e.message || _t(ERR_RANGEMENT)); return; }
+  try{ sessionStorage.setItem("jaltio_gate_msg", _t("Connectez-vous avec l'autre compte. Le compte précédent reste disponible ci-dessous.")); }catch(e){}
+  location.replace(location.pathname);
+}
+function nomProfilActif(){ try{ const p = profiles.find(x => x && x.id === currentProfileId) || profiles[0]; return str(p && p.name); }catch(e){ return ""; } }
+function ligneCompte(c, actif, onClick){
+  const b = el("button", "acct-it"); b.type = "button";
+  if(onClick) b.addEventListener("click", onClick); else b.disabled = true;
+  const av = el("span", "acct-av", (str(c.nom) || str(c.mail) || "?").charAt(0)); av.setAttribute("aria-hidden", "true");
+  const t = el("span", "acct-txt");
+  t.appendChild(el("b", "", str(c.nom) || str(c.mail) || _t("Compte")));
+  if(str(c.nom) && str(c.mail)) t.appendChild(el("small", "", c.mail));
+  const etat = el("span", "acct-etat" + (actif ? " on" : ""), actif ? _t("Actif") : (sessionExpiree(c) ? _t("Mot de passe demandé") : _t("Connecté")));
+  b.appendChild(av); b.appendChild(t); b.appendChild(etat);
+  return b;
+}
+function ligneAjout(){
+  const b = el("button", "acct-it add"); b.type = "button";
+  const av = el("span", "acct-av", "+"); av.setAttribute("aria-hidden", "true");
+  const t = el("span", "acct-txt"); t.appendChild(el("b", "", _t("Ajouter un compte")));
+  b.appendChild(av); b.appendChild(t); b.addEventListener("click", ajouterCompte);
+  return b;
+}
+function renderComptes(){
+  const actifId = syncSt ? syncSt.id : "";
+  if(actifId){ const n = nomProfilActif(); if(n) compteMaj(actifId, { nom:n }); }
+  const tous = comptesLire(), actif = tous.find(c => c.id === actifId), autres = tous.filter(c => c.id !== actifId);
+  // Coin du menu
+  const rail = $("#acct-rail");
+  if(rail){
+    rail.hidden = !actif;
+    if(actif){
+      rail.querySelector(".acct-av").textContent = (str(actif.nom) || str(actif.mail) || "?").charAt(0);
+      rail.querySelector(".acct-nom").textContent = str(actif.nom) || str(actif.mail);
+      rail.querySelector(".acct-mail").textContent = str(actif.nom) ? str(actif.mail) : "";
+      const m = $("#acct-menu"); m.innerHTML = "";
+      m.appendChild(ligneCompte(actif, true, null));
+      autres.forEach(c => { const b = ligneCompte(c, false, () => basculerCompte(c.id)); b.setAttribute("role", "menuitem"); m.appendChild(b); });
+      m.appendChild(el("div", "acct-sep"));
+      const a = ligneAjout(); a.setAttribute("role", "menuitem"); m.appendChild(a);
+    }
+  }
+  // Page Mon compte
+  const page = $("#acct-page");
+  if(page){
+    page.innerHTML = "";
+    if(actif) page.appendChild(ligneCompte(actif, true, null));
+    autres.forEach(c => page.appendChild(ligneCompte(c, false, () => basculerCompte(c.id))));
+    page.appendChild(ligneAjout());
+  }
+  // Écran de connexion : les autres comptes de l'appareil
+  const g = $("#gate-comptes"), gl = $("#gate-comptes-list");
+  if(g && gl){
+    gl.innerHTML = "";
+    autres.forEach(c => gl.appendChild(ligneCompte(c, false, () => basculerCompte(c.id))));
+    g.hidden = !autres.length;
+  }
+}
+function fermerMenuComptes(){ const m = $("#acct-menu"); if(m && !m.hidden){ m.hidden = true; $("#acct-btn").setAttribute("aria-expanded", "false"); } }
+$("#acct-btn").addEventListener("click", e => {
+  e.stopPropagation();
+  const m = $("#acct-menu"), ouvrir = m.hidden;
+  if(ouvrir) renderComptes();
+  m.hidden = !ouvrir; $("#acct-btn").setAttribute("aria-expanded", String(ouvrir));
+  if(ouvrir){ const f = m.querySelector("button:not([disabled])"); if(f) f.focus({ preventScroll:true }); }
+});
+document.addEventListener("click", e => { if(!e.target.closest || !e.target.closest("#acct-rail")) fermerMenuComptes(); });
+document.addEventListener("keydown", e => { if(e.key === "Escape" && !$("#acct-menu").hidden){ fermerMenuComptes(); $("#acct-btn").focus(); } });
 let codeFraisPaye = "";
 async function donneesAutreCompte(id){      // "garder" | "retirer" | null (annulé)
-  if(!hasLocalData()) return "garder";
-  let owner = ""; try{ owner = localStorage.getItem("cvx_owner") || ""; }catch(e){}
+  const owner = proprietaire();
   if(owner === id) return "garder";
-  if(owner){
-    const v = await askBox({ title:_t("Données d'un autre compte"), html:escHtml(_t("Les CV et candidatures présents sur cet appareil appartiennent à un autre compte. Ils vont être retirés de cet appareil pour ne pas se mélanger aux vôtres. Ils restent dans l'autre compte, en ligne.")),
-      buttons:[{ label:_t("Continuer"), value:"retirer" }, { label:_t("Annuler"), cls:"alt", value:null }] });
-    return v || null;
-  }
+  if(owner) return "retirer";               // données d'un autre compte : rangées sous ce compte, sans question (rien n'est perdu)
+  if(!hasLocalData()) return "garder";
   return await askBox({ title:_t("Des données sont déjà sur cet appareil"), html:escHtml(_t("Des CV et candidatures sont déjà enregistrés sur cet appareil. Sont-ils à vous ? Si cet ordinateur est partagé, ils appartiennent sans doute à quelqu'un d'autre : ne les ajoutez pas à votre compte.")),
     buttons:[{ label:_t("Non, ils ne sont pas à moi"), value:"retirer" }, { label:_t("Oui, les ajouter à mon compte"), cls:"alt", value:"garder" }, { label:_t("Annuler"), cls:"alt", value:null }] }) || null;
 }
@@ -6178,6 +6408,7 @@ function setSyncUi(){
     pill.querySelector(".sync-dot").className = "sync-dot " + s.cls;
   }
   updateBackupInfo();
+  try{ renderComptes(); }catch(e){}
 }
 setInterval(() => { if(syncSt && !syncBusy) setSyncUi(); }, 30000);
 
@@ -6320,6 +6551,7 @@ function showToast(txt, go){
   $("#sync-toast-go").onclick = () => { $("#sync-toast").hidden = true; go(); };
 }
 function syncDisconnect(msg, kind){
+  if(syncSt) compteMaj(syncSt.id, { sync:null });      // déconnecté : le mot de passe sera redemandé pour revenir sur ce compte
   clearTimeout(syncTimer); clearTimeout(syncRetry); syncSt = null; syncSave(); $("#sync-toast").hidden = true;
   setSyncUi(); if(msg) status("#sync-msg", kind || "info", msg);
   showGate();
@@ -6411,7 +6643,8 @@ async function syncStart(){
       if(!$("#sync-ok").checked){ status("#sync-msg", "err", _t("Cochez la case pour confirmer que vous avez compris.")); return; }
       const choixC = await donneesAutreCompte(id);
       if(!choixC){ status("#sync-msg", "info", _t("Création annulée.")); return; }
-      if(choixC === "retirer") wipeLocal();
+      if(choixC === "retirer") await wipeLocal();
+      if(!hasLocalData()) await restaurerRange(id);
       const codeIn = $("#sync-code").value.trim(), code = codeIn || settings.apiKey || "";
       if(!code){ $("#sync-code-box").hidden = false; status("#sync-msg", "err", _t("Entrez votre code d'accès ") + BRAND.name + " (celui qu'on vous a donné) pour créer votre compte."); $("#sync-code").focus(); return; }
       if(!$("#sync-ok").checked){ status("#sync-msg", "err", _t("Cochez la case pour confirmer que vous avez compris.")); return; }
@@ -6443,7 +6676,8 @@ async function syncStart(){
     syncResetForm();
     const choix = await donneesAutreCompte(id);
     if(!choix){ status("#sync-msg", "info", _t("Connexion annulée.")); return; }
-    if(choix === "retirer") wipeLocal();
+    if(choix === "retirer") await wipeLocal();
+    if(!hasLocalData()) await restaurerRange(id);   // ce compte avait des données rangées sur cet appareil : elles reviennent (et sont fusionnées avec celles en ligne)
     if(!hasLocalData()){ syncSt = st; syncSave(); status("#sync-msg", "ok", _t("Données retrouvées. Chargement…")); syncApply(payload, g.version); return; }
     // Données ici ET en ligne : on fusionne sans rien demander (aucune candidature n'est perdue)
     let merged;
@@ -6641,6 +6875,8 @@ function showGate(){
   $("#sync-go").textContent = _t("Continuer");
   try{ const m = localStorage.getItem("jaltio_inscription_mail"); if(m && !$("#sync-mail").value) $("#sync-mail").value = m; }catch(e){}
   $("#gate").hidden = false; document.body.classList.add("gate-open");
+  try{ renderComptes(); }catch(e){}
+  try{ const gm = sessionStorage.getItem("jaltio_gate_msg"); if(gm){ status("#gate-info", "info", gm); sessionStorage.removeItem("jaltio_gate_msg"); } }catch(e){}
   setTimeout(() => { try{ $("#sync-mail").focus({ preventScroll:true }); }catch(e){} }, 60);
 }
 function hideGate(){
@@ -6676,7 +6912,9 @@ $("#sync-del").addEventListener("click", () => {
              { label:_t("Tout supprimer : en ligne et sur cet appareil"), cls:"danger", fn: async () => {
                 try{ await syncCall("delete", { id:syncSt.id, auth:syncSt.auth }); }
                 catch(e){ status("#sync-msg", "err", e.status === 401 ? _t("Mot de passe refusé : déconnectez cet appareil puis reconnectez-vous pour supprimer.") : (_t("Suppression impossible : ") + (e.message || "erreur"))); return; }
-                try{ Object.keys(localStorage).filter(k => k.indexOf("cvx_") === 0 || k.indexOf("jaltio_") === 0).forEach(k => localStorage.removeItem(k)); }catch(e){}
+                const moi = syncSt.id; comptesEcrire(comptesLire().filter(c => c.id !== moi)); await rangeSuppr(moi);
+                // Les autres comptes de cet appareil (liste et données rangées) ne sont pas touchés
+                try{ Object.keys(localStorage).filter(k => (k.indexOf("cvx_") === 0 || k.indexOf("jaltio_") === 0) && k !== "cvx_comptes" && k.indexOf("cvx_range_") !== 0).forEach(k => localStorage.removeItem(k)); }catch(e){}
                 location.reload(); } },
              { label:_t("Annuler"), cls:"alt", cancel:true, fn: () => {} }] });
 });
