@@ -731,6 +731,80 @@ Depuis 2024 – Bénévole – Club de handball (exemple fictif)<br>
 <h2>Accroche du CV et lettre de motivation</h2>
 <p>L'accroche et la lettre ne font pas le même travail. L'accroche résume votre profil en deux ou trois lignes ; la lettre explique pourquoi cette entreprise et ce poste, avec plus de détails. Elles doivent rester cohérentes (même poste visé, mêmes atouts principaux), mais sans répéter les mêmes phrases. Pour la lettre, voir <a href="/conseils/lettre-de-motivation-structure/">la structure d'une lettre de motivation</a>.</p>
 """},
+{
+"slug": "competences-cv",
+"titre": "Compétences à mettre sur un CV : lesquelles choisir et comment les présenter",
+"court": "Compétences sur le CV",
+"description": "Quelles compétences mettre sur un CV : savoir-faire, outils, savoir-être, langues. Comment les choisir selon l'offre, les prouver et les présenter. Exemples.",
+"date": "2026-12-08",
+"intro": "La rubrique compétences est l'une des plus regardées du CV, et l'une des plus mal remplies. Trop souvent, on y aligne des mots que tout le monde écrit, sans lien avec le poste ni preuve derrière. Une bonne rubrique compétences est courte, tirée de l'annonce et confirmée par vos expériences. Voici comment choisir les bonnes, les présenter et éviter les pièges les plus courants.",
+"corps": """
+<h2>Les différents types de compétences</h2>
+<p>On range souvent les compétences en trois familles. Les distinguer aide à ne rien oublier et à bien les présenter :</p>
+<ul>
+<li><b>Les savoir-faire du métier</b> : ce que vous savez faire concrètement. Par exemple : encaissement, préparation de commandes, prise de rendez-vous, soins d'hygiène, facturation, accueil téléphonique.</li>
+<li><b>Les outils et techniques</b> : logiciels, machines, méthodes, habilitations, permis. Par exemple : tableur, logiciel de caisse, transpalette, logiciel de paie, permis B.</li>
+<li><b>Les savoir-être</b> (on parle aussi de « soft skills ») : votre façon de travailler. Par exemple : sens de l'organisation, travail en équipe, patience avec le public, rigueur.</li>
+</ul>
+<p>Les langues forment souvent une rubrique à part, avec un niveau précis. Les trois familles comptent, mais les savoir-faire et les outils sont les plus faciles à vérifier : ce sont eux qui doivent occuper le plus de place.</p>
+
+<h2>Choisir ses compétences à partir de l'offre</h2>
+<p>Il n'existe pas de liste idéale valable pour tous les postes. Les bonnes compétences sont celles que l'annonce demande et que vous possédez vraiment. Pour les trouver :</p>
+<ol>
+<li><b>Relisez l'annonce</b> et soulignez chaque compétence, outil ou qualité cité, dans les missions comme dans le profil recherché.</li>
+<li><b>Faites la liste de ce que vous savez faire</b>, en repassant chaque expérience : emplois, stages, bénévolat, formations, projets personnels.</li>
+<li><b>Croisez les deux listes</b> : ce qui apparaît des deux côtés va en priorité sur le CV.</li>
+<li><b>Ajoutez une ou deux compétences</b> qui ne sont pas demandées mais qui renforcent votre profil pour ce poste, si la place le permet.</li>
+</ol>
+<p>Reprenez les mots de l'annonce quand ils décrivent ce que vous savez faire : si l'offre parle de « gestion des stocks », n'écrivez pas « suivi des marchandises ». Le recruteur fait le lien plus vite, et les logiciels de tri aussi (voir <a href="/conseils/cv-logiciel-recrutement-ats/">CV et logiciels de recrutement</a>).</p>
+
+<h2>Prouver plutôt qu'affirmer</h2>
+<p>Une compétence citée dans la rubrique dédiée n'a de poids que si on la retrouve ailleurs dans le CV. Le recruteur lit la liste, puis cherche la preuve dans vos expériences.</p>
+<ul>
+<li><b>Chaque compétence clé doit apparaître dans une expérience</b>, une formation ou un projet, avec une mission concrète.</li>
+<li><b>Pour les savoir-être, montrez une situation</b> plutôt qu'un adjectif : « accueil du public en période d'affluence » en dit plus que « patient ».</li>
+<li><b>Ajoutez des précisions vérifiables</b> quand vous les avez : outil utilisé, taille de l'équipe, type de clientèle, volume traité. Seulement si c'est exact.</li>
+</ul>
+<div class="modele"><p><b>Compétence affirmée :</b> Sens de l'organisation</p>
+<p><b>Compétence prouvée, dans l'expérience (exemple fictif) :</b> Assistante d'agence – Agence de location (exemple fictif) – 2022 – 2025<br>
+– Gestion de l'agenda de trois conseillers et prise de rendez-vous<br>
+– Préparation des dossiers de location et suivi des pièces manquantes</p></div>
+<p>Dans le second cas, le recruteur voit l'organisation sans qu'il soit besoin de l'écrire.</p>
+
+<h2>Comment présenter la rubrique</h2>
+<ul>
+<li><b>Six à dix compétences suffisent</b> dans la plupart des cas. Au-delà, les plus importantes se perdent dans la liste.</li>
+<li><b>Regroupez-les par thème</b> : « Vente », « Outils », « Langues », par exemple. La lecture est plus rapide qu'avec une longue liste en vrac.</li>
+<li><b>Mettez en premier celles que l'annonce cite</b>, dans l'ordre où elle les met en avant.</li>
+<li><b>Écrivez des mots simples</b>, sans barres de niveau, étoiles ni graphiques : ils prennent de la place, ne veulent pas dire grand-chose et sont mal lus par les logiciels de recrutement.</li>
+<li><b>Pour les langues, donnez un niveau clair</b> : « courant », « intermédiaire », « notions », ou un niveau européen (A1 à C2) si vous le connaissez. Évitez « bon niveau » sans précision.</li>
+</ul>
+<div class="modele"><p><b>Exemple pour un poste d'employée de libre-service (personne fictive) :</b><br>
+<b>Magasin :</b> mise en rayon, étiquetage, rotation des produits, réception des livraisons<br>
+<b>Clients :</b> accueil et orientation en rayon, encaissement<br>
+<b>Outils :</b> lecteur de codes-barres, transpalette manuel<br>
+<b>Langues :</b> anglais (notions)</p></div>
+
+<h2>Si vous avez peu d'expérience ou changez de métier</h2>
+<p>La rubrique compétences devient alors encore plus importante, car elle relie ce que vous avez fait à ce que demande le poste.</p>
+<ul>
+<li><b>Cherchez les compétences dans toute votre vie</b>, pas seulement au travail : stages, jobs d'été, bénévolat, associations, projets d'études, responsabilités dans un club.</li>
+<li><b>Mettez en avant les compétences transférables</b> : relation client, gestion d'un planning, travail en équipe, respect des consignes de sécurité. Elles servent dans de nombreux métiers.</li>
+<li><b>Citez les formations récentes</b> qui vous ont appris les compétences du nouveau métier, avec ce que vous y avez pratiqué.</li>
+<li><b>Restez honnête sur le niveau</b> : « notions » ou « en cours d'apprentissage » vaut mieux qu'une compétence gonflée que l'entretien démentira.</li>
+</ul>
+<p>Pour aller plus loin, voir <a href="/conseils/cv-sans-experience/">CV sans expérience</a> et <a href="/conseils/cv-reconversion-professionnelle/">Reconversion professionnelle : adapter son CV</a>.</p>
+
+<h2>Les erreurs à éviter</h2>
+<ul>
+<li><b>Les qualités que tout le monde écrit</b> : « dynamique, motivé, sérieux, polyvalent » ne distinguent personne. Gardez au plus deux savoir-être, ceux que l'annonce demande, et prouvez-les.</li>
+<li><b>Les outils que tout le monde utilise</b> (messagerie, navigation sur internet), sauf si l'annonce les cite.</li>
+<li><b>Une compétence que vous ne maîtrisez pas</b> : le recruteur peut vous poser une question précise ou vous faire passer un test. Ne citez que ce que vous savez expliquer.</li>
+<li><b>La même liste pour toutes les offres</b> : une compétence essentielle pour un poste peut être inutile pour un autre. Adaptez la rubrique à chaque candidature (voir <a href="/conseils/adapter-cv-offre/">Adapter son CV à une offre d'emploi</a>).</li>
+<li><b>Des compétences sans lien entre elles ni avec le poste</b> : une liste qui part dans tous les sens donne l'impression d'un profil sans direction.</li>
+</ul>
+<p>La rubrique compétences et l'accroche se répondent : les deux ou trois atouts de l'accroche doivent se retrouver dans la liste. Pour l'écrire, voir <a href="/conseils/accroche-cv/">Accroche de CV : exemples par métier</a>.</p>
+"""},
 ]
 
 CSS = """<style>
