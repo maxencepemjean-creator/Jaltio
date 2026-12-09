@@ -1,3 +1,8 @@
 # Cloudflare Pages : worker/, outils/ et README.md ne sont pas publiés.
 # Ils sont supprimés à chaque déploiement par la commande de construction du projet Pages
 # (Settings > Build : « rm -rf worker outils README.md »). Pages n'accepte pas le statut 404 ici.
+
+# Inscriptions et paiements fermés (09/12/2026) : tout le tunnel d'inscription renvoie vers la liste d'attente.
+/inscription /attente/?s=inscription 302
+/inscription/ /attente/?s=inscription 302
+/inscription/* /attente/?s=inscription 302

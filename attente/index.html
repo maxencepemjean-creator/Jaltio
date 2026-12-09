@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="only light">
 <title>Jaltio — liste d'attente</title>
-<meta name="description" content="Jaltio adapte votre CV et votre lettre de motivation à chaque offre d'emploi. Inscrivez-vous pour recevoir le lien d'accès anticipé le 31 octobre.">
-<meta property="og:title" content="Jaltio — accès anticipé le 31 octobre">
-<meta property="og:description" content="Un CV et une lettre adaptés à chaque offre, en quelques minutes. Laissez votre e-mail, on vous envoie le lien.">
+<meta name="description" content="Jaltio adapte votre CV et votre lettre de motivation à chaque offre d'emploi. Inscriptions fermées pour le moment : laissez votre e-mail pour être prévenu de la réouverture.">
+<meta property="og:title" content="Jaltio — liste d'attente">
+<meta property="og:description" content="Un CV et une lettre adaptés à chaque offre, en quelques minutes. Inscriptions fermées pour le moment : laissez votre e-mail pour être prévenu.">
 <meta property="og:url" content="https://jaltio.fr/attente">
 <meta property="og:type" content="website">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
@@ -76,7 +76,7 @@ footer a{color:inherit}
     <span class="name">Jaltio</span>
   </div>
 
-  <span class="tag" id="tag-date">Ouverture le 31 octobre</span>
+  <span class="tag" id="tag-date">Inscriptions fermées pour le moment</span>
   <h1>Votre parcours mérite qu'on le lise.</h1>
   <p class="lead">Collez le lien d'une offre : Jaltio range votre CV et l'adapte au poste, lettre de motivation comprise.</p>
 
@@ -88,21 +88,21 @@ footer a{color:inherit}
 
   <section class="card" aria-live="polite">
     <form id="f" novalidate>
-      <h2 id="f-titre">Recevoir le lien le 31 octobre</h2>
-      <p class="sub">Juste votre e-mail. On vous écrit le jour de l'ouverture.</p>
+      <h2 id="f-titre">Être prévenu de la réouverture</h2>
+      <p class="sub">Jaltio n'accepte plus de nouvelles inscriptions pour l'instant. Laissez votre e-mail : on vous écrit dès la réouverture.</p>
       <label for="email">Adresse e-mail</label>
       <input type="email" id="email" name="email" autocomplete="email" inputmode="email" maxlength="120" required>
       <div class="piege" aria-hidden="true"><label for="site">Ne pas remplir</label><input type="text" id="site" name="site" tabindex="-1" autocomplete="off"></div>
-      <button class="btn" id="go" type="submit">Je veux le lien</button>
+      <button class="btn" id="go" type="submit">Me prévenir</button>
       <p class="msg" id="msg" role="alert"></p>
-      <p class="rgpd">Vos informations servent uniquement à vous envoyer le lien d'accès et des nouvelles de Jaltio. Elles ne sont ni vendues ni partagées. Pour les modifier ou les supprimer, écrivez à <a href="mailto:contact@jaltio.fr">contact@jaltio.fr</a>. Détails : <a href="/confidentialite.html">politique de confidentialité</a>.</p>
+      <p class="rgpd">Vos informations servent uniquement à vous prévenir de la réouverture et à vous donner des nouvelles de Jaltio. Elles ne sont ni vendues ni partagées. Pour les modifier ou les supprimer, écrivez à <a href="mailto:contact@jaltio.fr">contact@jaltio.fr</a>. Détails : <a href="/confidentialite.html">politique de confidentialité</a>.</p>
     </form>
 
     <div class="merci" id="merci">
       <div class="rond"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#1F6B45" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></div>
       <h2 id="merci-titre">C'est noté !</h2>
-      <p>Vous recevrez le lien d'accès <b id="merci-quand">le 31 octobre</b> à l'adresse <b id="merci-mail"></b>.</p>
-      <p>Pensez à vérifier vos spams ce jour-là.</p>
+      <p>Vous serez prévenu <b id="merci-quand">dès la réouverture</b> à l'adresse <b id="merci-mail"></b>.</p>
+      <p>Pensez à vérifier vos spams.</p>
     </div>
   </section>
 
@@ -118,19 +118,6 @@ footer a{color:inherit}
 (function(){
   var URL_INSCRIPTION = "https://n8n.srv1136752.hstgr.cloud/webhook/jaltio-attente";
   var f = document.getElementById("f"), go = document.getElementById("go"), msg = document.getElementById("msg");
-
-  /* Après l'ouverture (31/10/2026 9 h, Paris) : si le paiement réel est branché, la liste d'attente n'a plus lieu d'être,
-     on envoie vers l'accueil ; sinon on garde le formulaire, sans date dépassée. */
-  if (Date.now() >= Date.parse("2026-10-31T09:00:00+01:00")) {
-    var setTxt = function(id, v){ var e = document.getElementById(id); if (e) e.textContent = v; };
-    setTxt("tag-date", "Ouverture imminente");
-    setTxt("f-titre", "Recevoir le lien d'accès");
-    setTxt("merci-quand", "dès l'ouverture");
-    fetch("/inscription/", { cache: "no-cache" }).then(function(r){ return r.text(); }).then(function(h){
-      var m = h.match(/LIEN_PAIEMENT\s*=\s*"([^"]+)"/);
-      if (m && m[1].indexOf("/test_") === -1 && /^https:\/\/buy\.stripe\.com\//.test(m[1])) location.replace("/" + location.search);
-    }).catch(function(){});
-  }
 
   function source(){
     try{
@@ -175,7 +162,7 @@ footer a{color:inherit}
           ? "Vérifiez votre adresse e-mail."
           : "L'inscription n'a pas pu être envoyée. Vérifiez votre connexion et réessayez, ou écrivez à contact@jaltio.fr.");
       })
-      .then(function(){ go.disabled = false; go.textContent = "Je veux le lien"; });
+      .then(function(){ go.disabled = false; go.textContent = "Me prévenir"; });
   });
 })();
 </script>

@@ -5,8 +5,8 @@ import re, pathlib
 RACINE = pathlib.Path(__file__).resolve().parent.parent
 LOGO = '<svg width="36" height="36" viewBox="0 0 72 72" role="img" aria-label="Logo Jaltio"><rect width="72" height="72" rx="18" fill="#3A2340"/><path d="M15 55H28V44H41V33H55" fill="none" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="50" cy="20" r="6.5" fill="#F2A93B"/></svg>'
 MENU = [("/", "Accueil"), ("/forfaits/", "Tarifs"), ("/conseils/", "Conseils"), ("/faq/", "FAQ"), ("/contact/", "Contact")]
-INSCRIPTION, CONNEXION = "/inscription/?offre=free", "/app/"
-LIB_INSCRIPTION = "Essayer gratuitement"
+INSCRIPTION, CONNEXION = "/attente/", "/app/"
+LIB_INSCRIPTION = "Liste d'attente"
 # page -> lien actif du menu (None : aucun) ; "simple" = en-tête allégé (tunnel d'inscription)
 PAGES = {"index.html": "/", "forfaits/index.html": "/forfaits/", "faq/index.html": "/faq/", "contact/index.html": "/contact/",
          "conseils/index.html": "/conseils/", "cgv.html": None, "confidentialite.html": None, "mentions-legales.html": None, "inscription/index.html": "simple",
