@@ -805,6 +805,92 @@ Depuis 2024 – Bénévole – Club de handball (exemple fictif)<br>
 </ul>
 <p>La rubrique compétences et l'accroche se répondent : les deux ou trois atouts de l'accroche doivent se retrouver dans la liste. Pour l'écrire, voir <a href="/conseils/accroche-cv/">Accroche de CV : exemples par métier</a>.</p>
 """},
+{
+"slug": "centres-interet-cv",
+"titre": "Centres d'intérêt sur le CV : utiles ou non ? Quoi mettre (exemples)",
+"court": "Centres d'intérêt sur le CV",
+"description": "Centres d'intérêt sur le CV : quand les mettre, lesquels choisir selon le poste, comment les écrire pour qu'ils servent et quoi laisser de côté. Exemples.",
+"date": "2026-12-11",
+"intro": "La rubrique « centres d'intérêt » arrive en bas du CV, et beaucoup de candidats la remplissent sans y penser : « lecture, cinéma, voyages ». Mal utilisée, elle prend de la place pour rien. Bien choisie, elle peut appuyer votre candidature, surtout quand l'expérience manque. Voici comment décider s'il faut la garder, quoi y mettre et comment l'écrire.",
+"corps": """
+<h2>Faut-il mettre des centres d'intérêt sur un CV ?</h2>
+<p>La rubrique n'est pas obligatoire. Un recruteur se décide d'abord sur vos expériences, vos compétences et vos formations. Les centres d'intérêt viennent après, et ils ne servent que s'ils apportent quelque chose au poste visé.</p>
+<p>Ils sont plutôt <b>utiles</b> quand :</p>
+<ul>
+<li><b>vous avez peu d'expérience</b> (premier emploi, étudiant, alternance) : une activité régulière montre des qualités que le CV ne prouve pas encore ;</li>
+<li><b>une activité est liée au métier</b> : un club de photo pour un poste en communication, du bricolage régulier pour un poste en magasin de bricolage ;</li>
+<li><b>vous avez exercé une responsabilité</b> : trésorier d'une association, entraîneur d'une équipe de jeunes, bénévole régulier ;</li>
+<li><b>vous changez de métier</b> et qu'une activité personnelle vous a fait découvrir le nouveau.</li>
+</ul>
+<p>Ils sont plutôt <b>inutiles</b> quand :</p>
+<ul>
+<li>votre CV est déjà plein et qu'il faudrait couper une expérience pour les garder ;</li>
+<li>ils se résument à des mots génériques que presque tout le monde pourrait écrire ;</li>
+<li>ils n'ont aucun lien avec le poste et ne disent rien de votre façon de travailler.</li>
+</ul>
+<p>En cas de manque de place, c'est la première rubrique à couper (voir <a href="/conseils/cv-une-page/">CV d'une page : que garder, que couper</a>).</p>
+
+<h2>Ce que le recruteur peut y lire</h2>
+<p>Un centre d'intérêt bien choisi ne dit pas seulement ce que vous aimez. Il peut montrer :</p>
+<ul>
+<li><b>la régularité</b> : une activité pratiquée depuis plusieurs années, avec des entraînements ou des rendez-vous fixes ;</li>
+<li><b>le travail en équipe</b> : sport collectif, chorale, troupe de théâtre, association ;</li>
+<li><b>le sens des responsabilités</b> : encadrement, organisation d'événements, gestion d'un budget associatif ;</li>
+<li><b>des compétences pratiques</b> : une langue entretenue, un logiciel appris seul, un savoir-faire manuel ;</li>
+<li><b>le contact avec le public</b> : bénévolat dans une banque alimentaire, accueil lors d'une manifestation locale.</li>
+</ul>
+<p>Le centre d'intérêt devient alors une preuve de plus, qui complète vos expériences. Il peut aussi servir de point de départ à une question en entretien : préparez-vous à en parler quelques minutes.</p>
+
+<h2>Comment les écrire pour qu'ils servent</h2>
+<p>La différence se joue sur la précision. Un mot seul ne dit rien ; une ligne courte avec un détail concret se lit et se retient.</p>
+<ul>
+<li><b>Précisez l'activité</b> : « course à pied » plutôt que « sport ».</li>
+<li><b>Ajoutez la durée ou la fréquence</b> quand elle est parlante : « depuis cinq ans », « deux entraînements par semaine ».</li>
+<li><b>Mentionnez le rôle</b> si vous en avez un : « bénévole », « responsable du planning », « entraîneur ».</li>
+<li><b>Limitez-vous à deux ou trois lignes</b> : une liste de huit activités donne l'impression d'un remplissage.</li>
+<li><b>Choisissez selon l'offre</b> : gardez en premier ce qui fait écho au poste, et retirez ce qui n'apporte rien pour cette candidature.</li>
+</ul>
+<div class="modele"><p><b>Version vague :</b><br>
+Sport, lecture, voyages, musique</p>
+<p><b>Version précise (personne fictive) :</b><br>
+Football : joueur en club depuis huit ans, responsable des déplacements de l'équipe<br>
+Bénévolat : aide à la distribution dans une épicerie solidaire, un samedi par mois<br>
+Langue : anglais entretenu par des séries en version originale</p></div>
+<p>La seconde version tient en trois lignes et montre l'esprit d'équipe, l'organisation, le contact avec le public et un effort sur l'anglais.</p>
+
+<h2>Exemples selon le poste visé</h2>
+<p>Les exemples ci-dessous concernent des personnes fictives. Gardez l'idée, pas les mots : vos centres d'intérêt doivent être réels.</p>
+
+<h3>Vente et relation client</h3>
+<div class="modele"><p><b>Vendeuse en magasin de sport (personne fictive) :</b> Randonnée en montagne plusieurs fois par an, préparation du matériel et des itinéraires pour un groupe d'amis.</p></div>
+
+<h3>Aide à la personne</h3>
+<div class="modele"><p><b>Auxiliaire de vie (personne fictive) :</b> Bénévole dans une association qui rend visite à des personnes âgées isolées, une après-midi par semaine.</p></div>
+
+<h3>Logistique et métiers manuels</h3>
+<div class="modele"><p><b>Préparateur de commandes (personne fictive) :</b> Rénovation d'un vieux vélo et entretien de ceux de l'entourage ; course à pied, trois sorties par semaine.</p></div>
+
+<h3>Administratif et gestion</h3>
+<div class="modele"><p><b>Assistante administrative (personne fictive) :</b> Trésorière d'un club de danse : suivi des adhésions et des dépenses sur tableur.</p></div>
+
+<h3>Premier emploi ou alternance</h3>
+<div class="modele"><p><b>Lycéen en recherche d'alternance (personne fictive) :</b> Animateur bénévole au centre de loisirs de sa commune pendant les vacances ; montage de petites vidéos pour le club de basket.</p></div>
+<p>Pour un premier CV, voir aussi <a href="/conseils/cv-sans-experience/">CV sans expérience : comment faire son premier CV</a>.</p>
+
+<h2>Ce qu'il vaut mieux laisser de côté</h2>
+<ul>
+<li><b>Les activités que vous ne pratiquez plus</b> : si le recruteur vous interroge, vous serez en difficulté.</li>
+<li><b>Les informations très personnelles</b> : opinions politiques, convictions religieuses, situation de santé. Elles n'ont rien à faire sur un CV et n'aident pas votre candidature.</li>
+<li><b>Les formules creuses</b> : « sorties entre amis », « internet », « cinéma » sans précision n'apprennent rien au recruteur.</li>
+<li><b>Ce que vous ne pouvez pas raconter</b> : chaque ligne doit pouvoir être développée en deux ou trois phrases à l'oral.</li>
+</ul>
+
+<h2>Où placer la rubrique et comment l'appeler</h2>
+<p>La rubrique se place en général en bas du CV, après les expériences, les formations et les compétences. Elle peut s'appeler « centres d'intérêt », « activités », « engagements » ou « vie associative » si c'est surtout du bénévolat.</p>
+<p>Une exception : si une activité personnelle est votre meilleure preuve pour le poste (une responsabilité associative importante quand vous débutez, par exemple), elle peut aller dans une rubrique « expériences » ou « engagements », plus haut dans le CV, avec ses missions détaillées comme pour un emploi.</p>
+<p>Gardez une mise en page simple, avec du texte plutôt que des icônes seules : une petite image de ballon ou de livre ne dit rien de précis, et les logiciels de tri ne la lisent pas (voir <a href="/conseils/cv-logiciel-recrutement-ats/">CV et logiciels de recrutement</a>).</p>
+<p>Enfin, comme le reste du CV, la rubrique s'adapte à chaque offre : la méthode complète est dans <a href="/conseils/adapter-cv-offre/">Adapter son CV à une offre d'emploi</a>.</p>
+"""},
 ]
 
 CSS = """<style>
