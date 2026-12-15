@@ -891,6 +891,86 @@ Langue : anglais entretenu par des séries en version originale</p></div>
 <p>Gardez une mise en page simple, avec du texte plutôt que des icônes seules : une petite image de ballon ou de livre ne dit rien de précis, et les logiciels de tri ne la lisent pas (voir <a href="/conseils/cv-logiciel-recrutement-ats/">CV et logiciels de recrutement</a>).</p>
 <p>Enfin, comme le reste du CV, la rubrique s'adapte à chaque offre : la méthode complète est dans <a href="/conseils/adapter-cv-offre/">Adapter son CV à une offre d'emploi</a>.</p>
 """},
+{
+"slug": "entretien-visio",
+"titre": "Entretien en visio : préparer la technique et la posture",
+"court": "Entretien en visio",
+"description": "Entretien d'embauche en visio : tester le matériel, choisir le lieu, la lumière et le cadrage, regarder la caméra, réagir à une coupure. Check-list et conseils.",
+"date": "2026-12-15",
+"intro": "L'entretien en visio est devenu courant, souvent pour un premier échange, parfois pour tout le recrutement. Il se prépare comme un entretien en face à face, avec une difficulté en plus : la technique. Un son qui grésille ou une caméra mal placée ne vous élimine pas, mais cela détourne l'attention de ce que vous dites. Voici comment régler le matériel, préparer le lieu et garder une bonne posture à l'écran.",
+"corps": """
+<h2>La veille : tester le matériel</h2>
+<p>La plupart des problèmes techniques se règlent la veille, pas cinq minutes avant. Prenez une demi-heure pour tout vérifier dans les conditions réelles de l'entretien.</p>
+<ul>
+<li><b>Le lien et l'outil</b> : ouvrez le lien reçu dans le mail d'invitation. Si l'outil demande une application ou un compte, installez-la ou créez-le maintenant. Notez l'heure exacte et vérifiez le fuseau horaire si l'entreprise est à l'étranger.</li>
+<li><b>La caméra</b> : vérifiez qu'elle s'allume dans l'outil choisi et que l'image est nette. Nettoyez l'objectif.</li>
+<li><b>Le micro et le son</b> : faites un essai avec un proche ou avec la fonction de test de l'outil. Des écouteurs avec micro évitent souvent l'écho.</li>
+<li><b>La connexion</b> : faites l'essai depuis la pièce où vous serez. Si le réseau est faible, rapprochez-vous de la box ou branchez un câble si votre ordinateur le permet.</li>
+<li><b>La batterie</b> : gardez l'ordinateur ou le téléphone branché pendant l'entretien.</li>
+<li><b>Le nom affiché</b> : remplacez un pseudo par votre prénom et votre nom.</li>
+</ul>
+<p>Préparez aussi un plan de secours : le numéro de téléphone du recruteur ou du service recrutement, noté sur papier, et le téléphone chargé à portée de main.</p>
+
+<h2>Choisir le lieu, la lumière et le cadrage</h2>
+<ul>
+<li><b>Un endroit calme</b> où personne ne passera derrière vous. Prévenez votre entourage de l'heure et de la durée prévue.</li>
+<li><b>Un arrière-plan simple</b> : un mur clair ou une étagère rangée. Si vous utilisez un fond flouté ou virtuel, testez-le avant : il peut faire disparaître les mains ou les contours du visage.</li>
+<li><b>La lumière face à vous</b> : asseyez-vous face à une fenêtre ou une lampe. Une fenêtre dans le dos met votre visage dans l'ombre.</li>
+<li><b>La caméra à hauteur des yeux</b> : surélevez l'ordinateur avec quelques livres. Une caméra trop basse donne une vue en contre-plongée peu flatteuse.</li>
+<li><b>Le cadrage</b> : la tête et le haut des épaules, avec un peu d'espace au-dessus de la tête.</li>
+<li><b>Un ordinateur plutôt qu'un téléphone</b> si vous en avez un. Avec un téléphone, posez-le sur un support stable, à l'horizontale, jamais tenu à la main.</li>
+</ul>
+
+<h2>Ce qu'il faut avoir sous la main</h2>
+<p>La visio a un avantage : vous pouvez garder quelques notes près de vous. À condition de ne pas les lire.</p>
+<ul>
+<li><b>Le CV et la lettre</b> que vous avez envoyés, imprimés ou ouverts dans une fenêtre à part.</li>
+<li><b>L'annonce</b>, avec les missions et les compétences demandées soulignées.</li>
+<li><b>Quelques mots-clés</b> pour vos exemples préparés, pas des phrases entières.</li>
+<li><b>Vos questions</b> pour la fin de l'entretien.</li>
+<li><b>Un verre d'eau, une feuille et un stylo</b> pour noter les noms et les prochaines étapes.</li>
+</ul>
+<p>Fermez tout le reste : messagerie, onglets, notifications du téléphone et de l'ordinateur. Un son de notification en plein échange casse le rythme. Pour le fond de l'entretien, voir <a href="/conseils/preparer-entretien-embauche/">Préparer un entretien d'embauche</a>.</p>
+
+<h2>La posture à l'écran</h2>
+<p>À distance, le recruteur ne voit que votre visage et vos épaules. Chaque détail de posture compte donc un peu plus.</p>
+<ul>
+<li><b>Regardez la caméra quand vous parlez</b>, pas l'image du recruteur. C'est ce qui donne l'impression de le regarder dans les yeux. Vous pouvez regarder l'écran quand il parle.</li>
+<li><b>Tenez-vous droit</b>, le dos contre le dossier ou légèrement penché vers l'avant, les mains visibles de temps en temps.</li>
+<li><b>Parlez un peu plus lentement</b> qu'en face à face et marquez une courte pause à la fin de vos réponses : le léger décalage du son provoque sinon des interruptions croisées.</li>
+<li><b>Montrez que vous écoutez</b> : hochements de tête, sourire, courtes réactions. Un visage immobile se lit mal à l'écran.</li>
+<li><b>Masquez votre propre image</b> si elle vous distrait, après avoir vérifié le cadrage. Beaucoup d'outils le permettent.</li>
+<li><b>Habillez-vous comme pour un entretien sur place</b>, en entier : vous pourriez avoir à vous lever.</li>
+</ul>
+
+<h2>Le jour J, minute par minute</h2>
+<div class="modele"><p><b>Check-list du jour de l'entretien :</b><br>
+– 30 minutes avant : ordinateur branché, applications inutiles fermées, notifications coupées<br>
+– 15 minutes avant : lumière, cadrage et son vérifiés une dernière fois, verre d'eau posé<br>
+– 5 minutes avant : connexion au lien, caméra et micro prêts dans la salle d'attente<br>
+– Au début : bonjour, sourire, et confirmation que le recruteur vous entend bien<br>
+– À la fin : remerciements, prochaines étapes notées, puis déconnexion seulement après le recruteur</p></div>
+<p>Restez prudent même une fois l'appel terminé : vérifiez que la caméra et le micro sont bien coupés avant de commenter l'entretien à voix haute.</p>
+
+<h2>Si la connexion coupe ou si un imprévu arrive</h2>
+<p>Un incident technique arrive à tout le monde, y compris aux recruteurs. Ce qui compte, c'est la façon dont vous le gérez.</p>
+<ul>
+<li><b>Le son ou l'image se fige</b> : dites-le simplement. « Excusez-moi, je n'ai pas entendu la fin de votre question, pouvez-vous la répéter ? »</li>
+<li><b>La connexion tombe</b> : reconnectez-vous tout de suite au même lien. Si cela ne marche pas après deux essais, appelez le numéro de secours ou envoyez un court mail.</li>
+<li><b>Un bruit ou une interruption chez vous</b> : coupez le micro, excusez-vous en une phrase et reprenez. Inutile de vous justifier longuement.</li>
+<li><b>Le recruteur n'est pas là à l'heure</b> : attendez une dizaine de minutes dans la salle d'attente, puis envoyez un mail court pour signaler que vous êtes connecté et disponible.</li>
+</ul>
+<div class="modele"><p><b>Mail après une coupure (exemple fictif) :</b><br>
+Objet : Entretien de 14 h – coupure de connexion<br>
+Bonjour Madame Leroy,<br>
+La connexion a été interrompue pendant notre entretien et je n'arrive pas à rejoindre la réunion. Je reste disponible au 06 00 00 00 00 ou sur un nouveau lien, dès maintenant ou au moment qui vous conviendra.<br>
+Bien cordialement,<br>
+Camille Bernard</p></div>
+
+<h2>Après l'entretien</h2>
+<p>Comme pour un entretien sur place, notez tout de suite ce qui s'est dit, le nom des personnes et les prochaines étapes annoncées. Envoyez un court mail de remerciement dans la journée ou le lendemain. Si le délai annoncé est dépassé sans nouvelles, relancez une fois, poliment : voir <a href="/conseils/relancer-apres-candidature/">Relancer après une candidature</a>.</p>
+<p>Un premier échange en visio est souvent suivi d'un entretien sur place. Gardez vos notes : le recruteur suivant reprendra peut-être les mêmes points, et votre CV restera la base de la discussion. Pour qu'il colle à chaque offre, voir <a href="/conseils/adapter-cv-offre/">Adapter son CV à une offre d'emploi</a>.</p>
+"""},
 ]
 
 CSS = """<style>
