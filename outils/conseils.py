@@ -1121,7 +1121,7 @@ PIED = """</main>
 
 CTA = """<div class="cta-box">
   <h2>Un CV adapté à chaque offre, en quelques minutes</h2>
-  <p>Collez le lien d'une annonce : Jaltio réécrit votre CV à partir de votre vrai parcours, sans rien inventer. 5 CV offerts, sans carte bancaire.</p>
+  <p>Collez le lien d'une annonce : Jaltio réécrit votre CV à partir de votre vrai parcours, sans rien inventer. 3 CV et 1 lettre de motivation offerts, sans carte bancaire.</p>
   <a class="btn" href="/attente/">Liste d'attente</a>
 </div>"""
 
