@@ -971,6 +971,86 @@ Camille Bernard</p></div>
 <p>Comme pour un entretien sur place, notez tout de suite ce qui s'est dit, le nom des personnes et les prochaines étapes annoncées. Envoyez un court mail de remerciement dans la journée ou le lendemain. Si le délai annoncé est dépassé sans nouvelles, relancez une fois, poliment : voir <a href="/conseils/relancer-apres-candidature/">Relancer après une candidature</a>.</p>
 <p>Un premier échange en visio est souvent suivi d'un entretien sur place. Gardez vos notes : le recruteur suivant reprendra peut-être les mêmes points, et votre CV restera la base de la discussion. Pour qu'il colle à chaque offre, voir <a href="/conseils/adapter-cv-offre/">Adapter son CV à une offre d'emploi</a>.</p>
 """},
+{
+"slug": "questions-fin-entretien",
+"titre": "Questions à poser en fin d'entretien : exemples et erreurs à éviter",
+"court": "Questions à poser en fin d'entretien",
+"description": "« Avez-vous des questions ? » : quelles questions poser au recruteur en fin d'entretien d'embauche, sur le poste, l'équipe et la suite, et celles à éviter.",
+"date": "2026-12-18",
+"intro": "Presque chaque entretien se termine par la même phrase : « Avez-vous des questions ? ». Répondre « non, tout est clair » ferme la porte à un dernier échange utile. Vos questions montrent que vous vous projetez dans le poste, et elles vous aident aussi à savoir si ce poste vous convient. Voici quoi demander, comment le formuler et ce qu'il vaut mieux garder pour plus tard.",
+"corps": """
+<h2>Pourquoi il faut toujours avoir des questions</h2>
+<p>La fin de l'entretien n'est pas une formalité. C'est le seul moment où vous menez l'échange, et le recruteur écoute ce que vous choisissez de demander.</p>
+<ul>
+<li><b>Vous montrez votre intérêt</b> : une question précise prouve que vous avez lu l'annonce et réfléchi au poste.</li>
+<li><b>Vous récoltez des informations</b> que l'annonce ne donne pas : l'organisation réelle, les difficultés du poste, la suite du recrutement.</li>
+<li><b>Vous pouvez rattraper un point</b> : une compétence que vous n'avez pas eu l'occasion de citer, une réponse trop courte.</li>
+<li><b>Vous terminez sur une note active</b> plutôt que sur un silence gêné.</li>
+</ul>
+<p>Préparez quatre ou cinq questions à l'avance et notez-les. Certaines auront trouvé leur réponse pendant l'entretien : vous en poserez deux ou trois.</p>
+
+<h2>Les questions sur le poste et les missions</h2>
+<p>Ce sont les plus sûres : elles montrent que vous pensez déjà au travail concret.</p>
+<ul>
+<li>« À quoi ressemble une journée ou une semaine type sur ce poste ? »</li>
+<li>« Quelles sont les priorités pour la personne qui arrive, sur les premiers mois ? »</li>
+<li>« Quelles sont les principales difficultés du poste aujourd'hui ? »</li>
+<li>« Le poste est-il une création ou un remplacement ? »</li>
+<li>« Quels outils ou logiciels utilise-t-on au quotidien ? »</li>
+<li>« Comment se passe la prise de poste : y a-t-il une formation ou un accompagnement au début ? »</li>
+</ul>
+<p>La question sur les difficultés est souvent la plus instructive : la réponse vous dit à quoi vous attendre, et vous pouvez y répondre avec un exemple de votre parcours.</p>
+
+<h2>Les questions sur l'équipe et l'entreprise</h2>
+<ul>
+<li>« Comment l'équipe est-elle organisée, et avec qui serais-je amené à travailler le plus ? »</li>
+<li>« Qui sera mon responsable direct ? »</li>
+<li>« Comment décririez-vous l'ambiance ou la façon de travailler dans l'équipe ? »</li>
+<li>« Quels sont les projets ou les changements prévus dans le service ? »</li>
+<li>« Qu'est-ce qui vous plaît, à vous, dans cette entreprise ? »</li>
+</ul>
+<p>Appuyez-vous sur ce que vous avez lu sur l'entreprise avant l'entretien. Une question qui part d'une information précise (un nouveau magasin, un nouveau produit, un déménagement annoncé sur leur site) a plus de poids qu'une question générale.</p>
+<div class="modele"><p><b>Exemple de question appuyée sur une recherche (exemple fictif) :</b><br>
+« J'ai vu sur votre site que vous ouvrez un deuxième atelier à Niort au printemps. Est-ce que le poste sera amené à travailler sur les deux sites ? »</p></div>
+
+<h2>Les questions sur la suite du recrutement</h2>
+<p>Gardez-en toujours une pour la fin : elle vous évite d'attendre sans savoir quand relancer.</p>
+<ul>
+<li>« Quelles sont les prochaines étapes du recrutement ? »</li>
+<li>« Dans quel délai pensez-vous revenir vers les candidats ? »</li>
+<li>« Y a-t-il un point de mon parcours sur lequel vous aimeriez que je précise quelque chose ? »</li>
+</ul>
+<p>La dernière question demande un peu d'assurance, mais elle vous donne une chance de lever un doute avant que le recruteur ne décide. Si la réponse est « non, tout est clair », remerciez simplement.</p>
+<p>Notez le délai annoncé. S'il est dépassé sans nouvelles, vous pourrez relancer une fois : voir <a href="/conseils/relancer-apres-candidature/">Relancer après une candidature</a>.</p>
+
+<h2>Les questions à éviter (ou à garder pour plus tard)</h2>
+<ul>
+<li><b>Les questions dont la réponse est dans l'annonce ou sur le site</b> : elles montrent que vous ne vous êtes pas renseigné.</li>
+<li><b>Les questions déjà traitées pendant l'entretien</b> : si le recruteur a détaillé les horaires, ne les redemandez pas.</li>
+<li><b>Commencer par les congés, les pauses ou le télétravail</b> : ce sont des sujets légitimes, mais en première question ils donnent l'impression que le travail passe après. Si c'est important pour vous, posez-la après une question sur le poste, simplement.</li>
+<li><b>Les questions fermées</b> auxquelles on répond par oui ou non : elles n'ouvrent pas d'échange.</li>
+<li><b>Les questions trop personnelles</b> sur le recruteur ou sur d'autres salariés.</li>
+</ul>
+
+<h2>Et le salaire ?</h2>
+<p>Si le salaire a été abordé pendant l'entretien, inutile d'y revenir. S'il ne l'a pas été et qu'il n'apparaît pas dans l'annonce, vous pouvez le demander, en le formulant de façon neutre :</p>
+<div class="modele"><p><b>Formulation possible :</b><br>
+« Nous n'avons pas parlé de la rémunération. Pouvez-vous me dire quelle fourchette est prévue pour ce poste ? »</p></div>
+<p>Lors d'un tout premier échange, notamment un court appel de présélection, certains recruteurs préfèrent en parler à l'étape suivante. Dans ce cas, n'insistez pas : demandez simplement à quel moment le sujet sera abordé. Préparez de votre côté une fourchette réaliste, à partir d'annonces comparables, au cas où la question vous serait retournée.</p>
+
+<h2>Comment poser ses questions</h2>
+<ul>
+<li><b>Deux ou trois questions suffisent</b>, sauf si le recruteur vous invite à continuer. Surveillez l'heure.</li>
+<li><b>Écoutez vraiment la réponse</b> et rebondissez si c'est naturel : « Justement, dans mon dernier poste, j'ai… ».</li>
+<li><b>Prenez quelques notes</b> : c'est accepté, et cela montre que la réponse vous intéresse.</li>
+<li><b>Gardez vos questions sur une feuille ou un carnet</b> : les lire n'est pas un problème, c'est même un signe de préparation.</li>
+<li><b>Finissez par un remerciement</b> et, si c'est sincère, une phrase qui confirme votre intérêt pour le poste.</li>
+</ul>
+<div class="modele"><p><b>Exemple de fin d'entretien (personne fictive) :</b><br>
+Recruteur : « Avez-vous des questions ? »<br>
+Candidate : « Oui, deux. Quelles seraient les priorités pour la personne qui arrive sur les trois premiers mois ? […] Et quelles sont les prochaines étapes du recrutement ? […] Merci, cela me donne une idée claire du poste, et il m'intéresse vraiment. »</p></div>
+<p>Pour préparer le reste de l'entretien, voir <a href="/conseils/preparer-entretien-embauche/">Préparer un entretien d'embauche</a>, et si l'échange se fait à distance, <a href="/conseils/entretien-visio/">Entretien en visio</a>.</p>
+"""},
 ]
 
 CSS = """<style>
