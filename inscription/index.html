@@ -15,24 +15,24 @@
 <script>document.documentElement.style.visibility = "hidden";   /* masqué le temps de vérifier que les inscriptions sont ouvertes */</script>
 <script src="/anim.js"></script>
 <style>
-.steps{display:flex;gap:6px;margin:4px 0 18px;padding:0;list-style:none}
-.steps li{flex:1;font-size:12.5px;font-weight:600;color:var(--muted);padding-top:9px;border-top:5px solid var(--line);border-radius:3px}
+.steps{display:flex;gap:6px;margin:4px 0 20px;padding:0;list-style:none}
+.steps li{flex:1;font-size:var(--fs-sm);font-weight:600;color:var(--muted);padding-top:10px;border-top:5px solid var(--line);border-radius:3px}
 .steps li.done{border-top-color:var(--brand);color:var(--brand)}
 .steps li.on{border-top-color:var(--accent);color:var(--ink)}
-.h1{font-family:var(--display);font-weight:700;font-size:34px;line-height:1.12;letter-spacing:-.02em;margin:8px 0 10px;color:var(--brand)}
-@media (max-width:480px){.steps li{font-size:0}.steps li.on{font-size:12.5px}}
-.step-n{font-size:13.5px;font-weight:600;color:var(--muted);margin:0}
+.h1{font-family:var(--display);font-weight:700;font-size:var(--fs-h2);line-height:1.12;letter-spacing:-.02em;margin:8px 0 10px;color:var(--brand)}
+@media (max-width:480px){.steps li{font-size:0}.steps li.on{font-size:var(--fs-sm)}}
+.step-n{font-size:var(--fs-md);font-weight:600;color:var(--muted);margin:0}
 .etape{display:none}
 .etape.on{display:block}
-.lecture{height:min(56vh,520px);overflow-y:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:12px;padding:4px 16px 16px;background:#fff;margin-top:12px}
-.lecture h1{font-size:22px;margin-top:12px}
+.lecture{height:min(56vh,520px);overflow-y:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:var(--r-md);padding:4px 16px 16px;background:#fff;margin-top:12px}
+.lecture h1{font-size:var(--fs-h4);margin-top:12px}
 .lecture .doc-actions,.lecture .version{display:none}
-.lecture-hint{font-size:13.5px;color:var(--muted);margin:8px 0 0;display:flex;gap:6px;align-items:center}
+.lecture-hint{font-size:var(--fs-md);color:var(--muted);margin:8px 0 0;display:flex;gap:6px;align-items:center}
 .lecture-hint.ok{color:var(--ok)}
 .row2{display:flex;gap:10px;margin-top:16px}
 .row2 .btn{flex:1}
 .recap{display:grid;gap:8px;margin:12px 0 4px;padding:0;list-style:none}
-.recap li{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding:8px 0;font-size:15px}
+.recap li{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding:8px 0;font-size:var(--fs-base)}
 .recap li span:first-child{color:var(--muted)}
 .recap li span:last-child{text-align:right;font-weight:600}
 </style>
@@ -61,7 +61,7 @@
         <button class="btn" type="submit" style="margin-top:16px">Continuer</button>
       </form>
     </div>
-    <p class="hint" style="text-align:center;margin-top:18px">Vous avez déjà un compte ? <a href="/app/">Se connecter</a></p>
+    <p class="hint" style="text-align:center;margin-top:20px">Vous avez déjà un compte ? <a href="/app/">Se connecter</a></p>
   </section>
 
   <!-- Étape 2 : CGV -->
