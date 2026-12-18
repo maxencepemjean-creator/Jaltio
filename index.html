@@ -62,19 +62,21 @@
 .duo-tabs button{font:600 14px Inter,Arial,sans-serif;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:10px;padding:7px 14px;cursor:pointer}
 .duo-tabs button[aria-selected=true]{background:var(--brand);border-color:var(--brand);color:#fff}
 .duo .apres figcaption{top:10px;bottom:auto;left:auto;right:10px}
+.ferme{display:inline-block;background:var(--accent-soft);color:#7A4A05;font-weight:600;font-size:13px;border-radius:999px;padding:5px 12px;margin:0 0 14px}
+.cta-note{margin:10px 0 0;font-size:14px;color:var(--muted)}
 .pour-qui{margin:0 0 18px;color:var(--muted);font-size:15.5px}
 .pour-qui b{color:var(--brand)}
-/* Transformation du CV : le CV mis en forme se dévoile de haut en bas, en boucle */
+/* Transformation du CV : le CV mis en forme se dévoile une fois de haut en bas, puis reste affiché */
 .duo .scan{position:absolute;left:0;right:0;top:0;height:3px;background:linear-gradient(90deg,transparent,var(--accent),transparent);box-shadow:0 0 18px 4px rgba(242,169,59,.55);opacity:0;pointer-events:none}
 @media (prefers-reduced-motion:no-preference){
-  .duo .apres{animation:cv-reveal 10s cubic-bezier(.45,.05,.3,1) .6s infinite both}
-  .duo .scan{animation:cv-scan 10s cubic-bezier(.45,.05,.3,1) .6s infinite both}
-  .duo .avant{animation:cv-back 10s ease-in-out .6s infinite both}
-  .duo .apres figcaption{animation:cv-cap 10s ease .6s infinite both}
-  @keyframes cv-reveal{0%,6%{clip-path:inset(0 0 100% 0);opacity:1}36%{clip-path:inset(0 0 0 0)}90%{clip-path:inset(0 0 0 0);opacity:1}97%{clip-path:inset(0 0 0 0);opacity:0}98%,100%{clip-path:inset(0 0 100% 0);opacity:1}}
-  @keyframes cv-scan{0%,6%{top:0;opacity:0}8%{opacity:1}34%{top:calc(100% - 3px);opacity:1}38%,100%{top:calc(100% - 3px);opacity:0}}
-  @keyframes cv-back{0%,6%,100%{transform:rotate(-3deg);opacity:.95}36%,90%{transform:rotate(-5deg) translateX(-10px) scale(.97);opacity:.75}}
-  @keyframes cv-cap{0%,33%{opacity:0;transform:translateY(6px)}40%,90%{opacity:1;transform:none}95%,100%{opacity:0}}
+  .duo.joue .apres{animation:cv-reveal 3.2s cubic-bezier(.45,.05,.3,1) .4s both}
+  .duo.joue .scan{animation:cv-scan 3.2s cubic-bezier(.45,.05,.3,1) .4s both}
+  .duo.joue .avant{animation:cv-back 3.2s ease-in-out .4s both}
+  .duo.joue .apres figcaption{animation:cv-cap 3.2s ease .4s both}
+  @keyframes cv-reveal{0%,15%{clip-path:inset(0 0 100% 0)}90%,100%{clip-path:inset(0 0 0 0)}}
+  @keyframes cv-scan{0%,15%{top:0;opacity:0}20%{opacity:1}86%{top:calc(100% - 3px);opacity:1}100%{top:calc(100% - 3px);opacity:0}}
+  @keyframes cv-back{0%,15%{transform:rotate(-3deg);opacity:.95}90%,100%{transform:rotate(-5deg) translateX(-10px) scale(.97);opacity:.75}}
+  @keyframes cv-cap{0%,80%{opacity:0;transform:translateY(6px)}100%{opacity:1;transform:none}}
 }
 /* Démonstration de l'appli (se joue seule quand elle est visible) */
 .demo-win{background:#fff;border:1px solid var(--line);border-radius:20px;box-shadow:var(--float);overflow:hidden;margin-top:22px}
@@ -130,6 +132,7 @@
 .at-bar span{width:10px;height:10px;border-radius:50%;background:#E5D8CB}
 .at-bar em{font-style:normal;font-size:12px;color:var(--muted);margin-left:8px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:2px 10px}
 .at-shot img{display:block;width:100%;height:auto}
+.at-cap-m{display:none;margin:12px 0 0;color:#E9DCEB;font-size:15px}
 .at-shot figcaption{font-size:12.5px;color:var(--muted);padding:8px 14px;background:#fff;border-top:1px solid var(--line)}
 .vs{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:22px}
 .vs-col{border-radius:20px;padding:24px 26px}
@@ -144,7 +147,7 @@
 .vs-col.avec h3{color:#fff}
 .vs-col.avec svg{color:var(--accent)}
 .fold > summary{display:none}
-.faq-home .faq{display:grid;grid-template-columns:1fr 1fr;gap:10px 18px;margin-top:18px;align-items:start}
+.faq-home .faq{display:grid;grid-template-columns:1fr;gap:10px;margin-top:18px;max-width:760px}
 .faq-home details{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 18px}
 .faq-home summary{cursor:pointer;font-weight:700;color:var(--brand);font-size:16px}
 .faq-home details p{margin:10px 0 0;color:var(--muted);font-size:15px}
@@ -153,8 +156,15 @@
 @media (max-width:860px){
   .duo{height:420px}
   .at-grid{grid-template-columns:1fr}
-  .at-tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-  .at-tabs .td{display:none!important}
+  .at-tabs{flex-direction:row;gap:6px;overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:0 16px}
+  .at-tabs::-webkit-scrollbar{display:none}
+  .at-tabs button{flex:none;border-radius:999px;padding:8px 14px}
+  .at-tabs b{margin:0;font-size:13px;letter-spacing:.02em;text-transform:none;color:#fff}
+  .at-tabs button[aria-selected="true"] b{color:var(--brand)}
+  .at-tabs .tt,.at-tabs .td{display:none!important}
+  .at-cap-m{display:block!important}
+  .at-grid{gap:0}
+  .at-cap-m{margin:14px 0 12px}
   .vs,.faq-home .faq{grid-template-columns:1fr}
   .fold > summary{display:block;cursor:pointer;margin-top:16px;border:1px solid var(--line);background:#fff;border-radius:12px;padding:13px 16px;font-weight:700;color:var(--brand);text-align:center;list-style:none}
   .fold > summary::-webkit-details-marker{display:none}
@@ -211,22 +221,24 @@
 <main>
   <section class="hero">
     <div>
+      <p class="ferme">Inscriptions fermées pour le moment</p>
       <p class="kicker">Votre coach emploi IA</p>
       <h1>Un CV <em>taillé pour chaque offre</em>, en quelques minutes.</h1>
       <p class="lead">Collez le lien d'une annonce. Jaltio rédige un CV d'une page et une lettre de motivation adaptés à ce poste, à partir de votre vrai parcours, sans rien inventer.</p>
       <div class="cta-row">
-        <a class="btn" href="/attente/">Liste d'attente</a>
+        <a class="btn" href="/attente/">Être prévenu de la réouverture</a>
         <a class="btn alt" href="/forfaits/">Voir les tarifs</a>
       </div>
+      <p class="cta-note">Laissez votre e-mail, on vous écrit dès que les inscriptions rouvrent. Les comptes existants fonctionnent normalement.</p>
       <ul class="reassure">
-        <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1F6B45" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>3 CV et 1 lettre offerts pour essayer</li>
+        <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1F6B45" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>À la réouverture : 3 CV et 1 lettre offerts</li>
         <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1F6B45" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Aucune carte bancaire demandée</li>
         <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1F6B45" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Résiliable en ligne, à tout moment</li>
       </ul>
     </div>
     <div class="duo-wrap">
       <div class="duo-tabs" role="tablist" aria-label="Choisir un exemple"><button type="button" role="tab" aria-selected="true" data-k="" data-m="d'aide-soignante">Aide-soignante</button><button type="button" role="tab" aria-selected="false" data-k="-cariste" data-m="de cariste">Cariste</button><button type="button" role="tab" aria-selected="false" data-k="-vendeuse" data-m="de vendeuse">Vendeuse</button></div>
-      <div class="duo">
+      <div class="duo joue">
         <figure class="avant"><img src="/assets/cv-avant.webp" width="900" height="1273" alt="CV d'origine : un texte brut sans mise en forme"><figcaption>Avant</figcaption></figure>
         <figure class="apres"><img src="/assets/cv-apres.webp" width="900" height="1273" alt="Le même parcours mis en forme par Jaltio pour une offre d'aide-soignante"><span class="scan" aria-hidden="true"></span><figcaption>Après Jaltio</figcaption></figure>
       </div>
@@ -256,7 +268,7 @@
         </div>
         <div class="demo-right">
           <div class="demo-ph">Votre CV apparaîtra ici</div>
-          <figure class="demo-cv"><img src="/assets/cv-apres.webp" width="900" height="1273" alt="" loading="lazy"></figure>
+          <figure class="demo-cv"><img src="/assets/cv-apres.webp" width="900" height="1273" alt=""></figure>
           <span class="demo-chip">CV et lettre prêts</span>
         </div>
       </div>
@@ -270,6 +282,7 @@
       <h2 style="margin-top:0">Votre recherche d'emploi, rangée au même endroit</h2>
       <div class="at-grid">
         <div class="at-tabs" role="tablist" aria-label="Écrans de l'appli"><button type="button" role="tab" id="ta-parcours" aria-controls="tp-app" aria-selected="true" data-img="/assets/appli-parcours.webp" data-alt="Écran Mon parcours de l'appli Jaltio, exemple fictif"><b>Mon parcours</b><span class="tt">Votre parcours, rangé une fois pour toutes</span><span class="td">Importé de votre CV actuel ou raconté à voix haute, puis vérifié par vous : la base de tous vos CV.</span></button><button type="button" role="tab" id="ta-documents" aria-controls="tp-app" aria-selected="false" data-img="/assets/appli-documents.webp" data-alt="Écran Mes documents de l'appli Jaltio, exemple fictif"><b>Mes documents</b><span class="tt">Tous vos CV et lettres</span><span class="td">Rangés par offre et datés, pour retrouver en un clic ce que vous avez envoyé.</span></button><button type="button" role="tab" id="ta-candidatures" aria-controls="tp-app" aria-selected="false" data-img="/assets/appli-candidatures.webp" data-alt="Écran Candidatures de l'appli Jaltio, exemple fictif"><b>Candidatures</b><span class="tt">Toutes vos candidatures d'un coup d'œil</span><span class="td">Rangées par étape : à envoyer, envoyées, entretien, terminées. Un récapitulatif à présenter à France Travail en un clic.</span></button><button type="button" role="tab" id="ta-coach" aria-controls="tp-app" aria-selected="false" data-img="/assets/appli-coach.webp" data-alt="Écran Coach de l'appli Jaltio, exemple fictif"><b>Coach</b><span class="tt">Un coach qui connaît votre parcours</span><span class="td">Préparez un entretien, demandez quoi répondre, faites relire un message. Il voit votre CV, la lettre et l'annonce.</span></button></div>
+        <p class="at-cap-m" aria-hidden="true">Votre parcours, rangé une fois pour toutes</p>
         <figure class="at-shot" id="tp-app" role="tabpanel" aria-labelledby="ta-parcours">
           <div class="at-bar" aria-hidden="true"><span></span><span></span><span></span><em>jaltio.fr/app</em></div>
           <img src="/assets/appli-parcours.webp" width="1600" height="1000" alt="Écran Mon parcours de l'appli Jaltio, exemple fictif" loading="lazy">
@@ -281,14 +294,11 @@
 
 
   <section class="section wide">
-    <h2 style="margin-top:0">Tout ce qu'il faut pour candidater sérieusement</h2>
+    <h2 style="margin-top:0">Pour chaque offre, des documents sérieux</h2>
     <div class="feats">
       <div class="feat-c"><h3>Un CV par offre</h3><p>Une page, lisible par les logiciels de tri des recruteurs, avec le vocabulaire de l'annonce quand il décrit ce que vous avez vraiment fait.</p></div>
       <div class="feat-c"><h3>La lettre de motivation</h3><p>Pourquoi ce poste, ce que vous apportez, avec des faits tirés de votre parcours. Prête à envoyer, ou à retoucher.</p></div>
       <div class="feat-c"><h3>Rien d'inventé</h3><p>Aucun diplôme, poste ou compétence qui ne figure pas dans votre parcours. Si l'offre demande quelque chose qui vous manque, Jaltio vous le signale.</p></div>
-      <div class="feat-c"><h3>Un coach emploi</h3><p>Posez vos questions sur votre recherche, préparez un entretien, faites relire une réponse. Le coach connaît votre parcours.</p></div>
-      <div class="feat-c"><h3>Le suivi des candidatures</h3><p>Toutes vos candidatures au même endroit, jusqu'à l'entretien, avec des messages de relance prêts à envoyer au recruteur.</p></div>
-      <div class="feat-c"><h3>Vos données chiffrées</h3><p>Chiffrées sur votre appareil avec votre mot de passe, avant l'envoi. Vous les retrouvez sur votre téléphone comme sur votre ordinateur.</p></div>
     </div>
   </section>
 
@@ -301,7 +311,8 @@
   <section class="band">
     <div class="section cta-final">
       <h2>Votre prochain CV, adapté à l'offre, en quelques minutes.</h2>
-      <div class="cta-row"><a class="btn" href="/attente/">Liste d'attente</a><a class="btn alt" href="/forfaits/">Voir les tarifs</a></div>
+      <p class="cta-note" style="margin:-8px 0 18px">Inscriptions fermées pour le moment : laissez votre e-mail pour être prévenu.</p>
+      <div class="cta-row"><a class="btn" href="/attente/">Être prévenu de la réouverture</a><a class="btn alt" href="/forfaits/">Voir les tarifs</a></div>
     </div>
   </section>
 
@@ -313,7 +324,8 @@
   var typed = w.querySelector(".demo-typed"), bar = w.querySelector(".demo-progress i"), steps = w.querySelectorAll(".demo-steps li");
   var URL_DEMO = "https://www.exemple-emploi.fr/offres/aide-soignant-h-f-saintes";
   var fin = function(){ typed.textContent = URL_DEMO; bar.style.width = "100%"; steps.forEach(function(li){ li.classList.add("on"); }); w.classList.add("s-done"); };
-  if(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches){ fin(); return; }
+  fin();
+  if(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   var timers = [], visible = false, enCours = false;
   var t = function(ms, fn){ timers.push(setTimeout(fn, ms)); };
   var reset = function(){ timers.forEach(clearTimeout); timers = []; typed.textContent = ""; bar.style.width = "0"; steps.forEach(function(li){ li.classList.remove("on"); }); w.classList.remove("s-type", "s-click", "s-done"); };
@@ -339,9 +351,9 @@
 <script>
 /* Onglets « L'appli » et blocs repliés sur téléphone */
 (function(){
-  var tabs = document.querySelectorAll(".at-tabs button"), img = document.querySelector(".at-shot img"), pan = document.getElementById("tp-app");
+  var tabs = document.querySelectorAll(".at-tabs button"), img = document.querySelector(".at-shot img"), pan = document.getElementById("tp-app"), cap = document.querySelector(".at-cap-m");
   tabs.forEach(function(b, i){
-    b.addEventListener("click", function(){ tabs.forEach(function(x){ x.setAttribute("aria-selected", x === b ? "true" : "false"); x.tabIndex = x === b ? 0 : -1; }); img.src = b.dataset.img; img.alt = b.dataset.alt; pan.setAttribute("aria-labelledby", b.id); });
+    b.addEventListener("click", function(){ tabs.forEach(function(x){ x.setAttribute("aria-selected", x === b ? "true" : "false"); x.tabIndex = x === b ? 0 : -1; }); img.src = b.dataset.img; img.alt = b.dataset.alt; cap.textContent = b.querySelector(".tt").textContent; pan.setAttribute("aria-labelledby", b.id); });
     b.addEventListener("keydown", function(e){ var k = e.key === "ArrowDown" || e.key === "ArrowRight" ? 1 : e.key === "ArrowUp" || e.key === "ArrowLeft" ? -1 : 0; if(!k) return; e.preventDefault(); var n = tabs[(i + k + tabs.length) % tabs.length]; n.focus(); n.click(); });
     b.tabIndex = i ? -1 : 0;
   });
@@ -352,6 +364,7 @@
     dt.forEach(function(x){ x.setAttribute("aria-selected", x === b ? "true" : "false"); });
     av.src = "/assets/cv-avant" + b.dataset.k + ".webp"; ap.src = "/assets/cv-apres" + b.dataset.k + ".webp"; dz.href = ap.src;
     ap.alt = "Le même parcours mis en forme par Jaltio pour une offre " + b.dataset.m; dm.textContent = b.dataset.m;
+    var duo = document.querySelector(".duo"); duo.classList.remove("joue"); void duo.offsetWidth; duo.classList.add("joue");
   }); });
   ["-cariste","-vendeuse"].forEach(function(k){ new Image().src = "/assets/cv-apres" + k + ".webp"; });
 })();
